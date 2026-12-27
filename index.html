@@ -343,7 +343,6 @@
     overflow:hidden;
   }
 
-  /* Tulis tepat di bawah selector .project-media { ... } yang sudah ada */
   .project-media iframe {
     width: 100%;
     height: 100%;
@@ -370,8 +369,6 @@
     background-size:24px 24px;
     pointer-events:none;
   }
-  /* once you swap the placeholder <span> for a real <img> or <iframe>, these rules
-     make it fill the frame and gently zoom on hover */
   .project-media img,
   .project-media iframe{
     width:100%;
@@ -383,9 +380,46 @@
     z-index:1;
     transition:transform .4s ease;
   }
-  .project-card:hover .project-media img,
-  .project-card:hover .project-media iframe{
+  /* Hanya img yang zoom saat hover agar kontrol YouTube iframe tidak terganggu */
+  .project-card:hover .project-media img{
     transform:scale(1.05);
+  }
+
+  /* Poster facade untuk video YouTube (otomatis dipasang oleh JS untuk semua iframe YouTube) */
+  .yt-poster-btn{
+    position:relative;
+    z-index:2;
+    width:100%;
+    height:100%;
+    border:0;
+    padding:0;
+    background:#0A0A0A;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .yt-poster-btn img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .yt-play-pill{
+    position:absolute;
+    padding:10px 18px;
+    border-radius:999px;
+    background:rgba(10,10,10,0.85);
+    color:#FFFFFF;
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.06em;
+    border:1.5px solid #FFFFFF;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .yt-poster-btn:hover .yt-play-pill{
+    background:var(--orange);
+    transform:translateY(-2px);
   }
 
   .project-body{
@@ -663,13 +697,8 @@
         <div class="group-label">MOTION GRAPHICS</div>
         <div class="project-grid">
 
-          <!-- PROJECT CARD
-               To embed a YouTube video, replace the line below with:
-               <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen title="Studio Sundo Identity"></iframe>
-               To use your own image instead:
-               <img src="your-image.jpg" alt="Studio Sundo Identity">
-          -->
-          <article class="project-card">
+          <!-- [VIDEO 1] PROJECT CARD — Kartini Woman of Changes -->
+          <article class="project-card" data-video-slot="1">
             <div class="project-media">
               <iframe src="https://www.youtube.com/embed/yIZM49OPORc?si=CdKTx04N8OvKtyeK" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
@@ -680,8 +709,8 @@
             </div>
           </article>
 
-          <!-- PROJECT CARD -->
-          <article class="project-card">
+          <!-- [VIDEO 2] PROJECT CARD — Swarnaloka 2026 -->
+          <article class="project-card" data-video-slot="2">
             <div class="project-media">
               <iframe src="https://www.youtube.com/embed/TkEJHQDVVrQ?si=k_KGDwDm5Gy-fdeK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
@@ -692,7 +721,7 @@
             </div>
           </article>
 
-          <!-- PROJECT CARD -->
+          <!-- [VIDEO 3+ TEMPLATE] Copy blok di bawah kalau mau nambah video baru; JS otomatis mendeteksi semua iframe YouTube -->
           <article class="project-card">
             <div class="project-media"><span>VIDEO / IMAGE</span></div>
             <div class="project-body">
@@ -905,7 +934,7 @@
     </div>
   </footer>
 
-  <!-- ============ SCRIPT: mobile nav toggle & single YouTube player ============ -->
+  <!-- ============ SCRIPT: mobile nav toggle & scalable single YouTube player ============ -->
   <script>
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
@@ -919,44 +948,98 @@
       link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
 
-    // Otomatis tambahkan enablejsapi=1 ke semua iframe YouTube
-    const ytIframes = document.querySelectorAll('.project-media iframe[src*="youtube.com/embed"]');
-    ytIframes.forEach((iframe, index) => {
-      if (!iframe.id) iframe.id = 'yt-player-' + index;
-      const url = new URL(iframe.src);
-      if (!url.searchParams.has('enablejsapi')) {
-        url.searchParams.set('enablejsapi', '1');
-        iframe.src = url.toString();
+    // Scalable single-video switcher:
+    // Otomatis mendeteksi SEMUA iframe YouTube di dalam .project-media (Video 1, Video 2, Video 3, dst.)
+    const mediaBoxes = Array.from(document.querySelectorAll('.project-media'));
+    const videoEntries = [];
+    let activeEntry = null;
+    let switchLock = false;
+
+    function extractYouTubeId(src) {
+      if (!src) return null;
+      const match = src.match(/youtube\.com\/embed\/([^?&]+)/i);
+      return match ? match[1] : null;
+    }
+
+    function buildEmbedUrl(videoId, existingUrl) {
+      const url = new URL(`https://www.youtube.com/embed/${videoId}`);
+      url.searchParams.set('autoplay', '1');
+      if (existingUrl) {
+        const si = existingUrl.searchParams.get('si');
+        if (si) url.searchParams.set('si', si);
       }
-    });
+      return url.toString();
+    }
 
-    // Load YouTube IFrame API
-    const tag = document.createElement('script');
-    tag.src = "https://www.youtube.com/iframe_api";
-    const firstScriptTag = document.getElementsByTagName('script')[0];
-    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+    function renderPoster(entry) {
+      entry.box.innerHTML = `
+        <button type="button" class="yt-poster-btn" data-video-index="${entry.index}" aria-label="Play Video ${entry.index}: ${entry.title}">
+          <img src="https://i.ytimg.com/vi/${entry.videoId}/hqdefault.jpg" alt="${entry.title}">
+          <span class="yt-play-pill">▶ PLAY · V${entry.index}</span>
+        </button>
+      `;
 
-    const ytPlayers = [];
+      const btn = entry.box.querySelector('.yt-poster-btn');
+      btn.addEventListener('click', () => activateVideo(entry));
+    }
 
-    // Dipanggil otomatis oleh YouTube IFrame API saat siap
-    function onYouTubeIframeAPIReady() {
-      ytIframes.forEach((iframe) => {
-        const player = new YT.Player(iframe.id, {
-          events: {
-            onStateChange: (event) => {
-              if (event.data === YT.PlayerState.PLAYING) {
-                ytPlayers.forEach((otherPlayer) => {
-                  if (otherPlayer !== event.target && typeof otherPlayer.pauseVideo === 'function') {
-                    otherPlayer.pauseVideo();
-                  }
-                });
-              }
-            }
-          }
-        });
-        ytPlayers.push(player);
+    function activateVideo(targetEntry) {
+      if (switchLock) return;
+      if (activeEntry === targetEntry && targetEntry.isPlaying) return;
+
+      switchLock = true;
+
+      // Reset semua video lain kembali ke poster agar tidak bentrok / layar hitam
+      videoEntries.forEach((entry) => {
+        if (entry !== targetEntry && entry.isPlaying) {
+          entry.isPlaying = false;
+          renderPoster(entry);
+        }
+      });
+
+      requestAnimationFrame(() => {
+        activeEntry = targetEntry;
+        targetEntry.isPlaying = true;
+        targetEntry.box.innerHTML = `
+          <iframe
+            src="${buildEmbedUrl(targetEntry.videoId, targetEntry.originalUrl)}"
+            title="Video ${targetEntry.index} - ${targetEntry.title}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            style="width:100%; height:100%; border:0; display:block; position:relative; z-index:2;"
+          ></iframe>
+        `;
+        setTimeout(() => { switchLock = false; }, 180);
       });
     }
+
+    let videoCounter = 1;
+    mediaBoxes.forEach((box) => {
+      const iframe = box.querySelector('iframe[src*="youtube.com/embed"]');
+      if (!iframe) return;
+
+      const rawSrc = iframe.getAttribute('src');
+      const videoId = extractYouTubeId(rawSrc);
+      if (!videoId) return;
+
+      const card = box.closest('.project-card');
+      const title = card?.querySelector('h3')?.textContent?.trim() || `Video ${videoCounter}`;
+      const slotNumber = Number(card?.dataset.videoSlot) || videoCounter;
+
+      const entry = {
+        index: slotNumber,
+        box,
+        videoId,
+        originalUrl: new URL(rawSrc),
+        title,
+        isPlaying: false
+      };
+
+      videoEntries.push(entry);
+      renderPoster(entry);
+      videoCounter += 1;
+    });
   </script>
 
 </body>
