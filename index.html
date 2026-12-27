@@ -193,25 +193,25 @@
     max-width:220px;
   }
 
-  /* HERO PHOTO — the photo of you sits beside the headline */
-  .hero-top {
-    display: grid;
-    grid-template-columns: 1fr 450px;
-    gap: 48px;
-    align-items: end;
-    margin-bottom: 56px;
-  }
-  .hero-photo {
-    width: 100%;
-    height: 350px;
-    border: 2px solid var(--ink);
-    border-radius: 16px;
-    overflow: hidden;
-    position: relative;
-    background: var(--blue);
-    flex-shrink: 0;
-    cursor: pointer;
-  }
+/* HERO PHOTO — the photo of you sits beside the headline */
+.hero-top {
+  display: grid;
+  grid-template-columns: 1fr 450px;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 56px;
+}
+.hero-photo {
+  width: 100%;
+  height: 350px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background: var(--blue);
+  flex-shrink: 0;
+  cursor: pointer;
+}
   .hero-photo img{
     width:100%;
     height:100%;
@@ -380,7 +380,7 @@
     transform:scale(1.05);
   }
 
-  /* Poster facade + ikon play bulat minimalis */
+  /* Poster facade untuk video YouTube (otomatis dipasang oleh JS untuk semua iframe YouTube) */
   .yt-poster-btn{
     position:absolute;
     inset:0;
@@ -397,49 +397,27 @@
     justify-content:center;
     transform:translateZ(0);
   }
-  .yt-poster-btn::after{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:rgba(10,10,10,0.18);
-    transition:background .25s ease;
-    pointer-events:none;
-  }
-  .yt-poster-btn:hover::after,
-  .yt-poster-btn:focus-visible::after{
-    background:rgba(10,10,10,0.34);
-  }
   .yt-poster-btn img{
     width:100%;
     height:100%;
     object-fit:cover;
     display:block;
   }
-  .yt-play-icon{
-    position:relative;
-    z-index:3;
-    width:62px;
-    height:62px;
+  .yt-play-pill{
+    position:absolute;
+    padding:10px 18px;
     border-radius:999px;
-    background:rgba(10,10,10,0.78);
-    color:var(--white);
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    backdrop-filter:blur(4px);
-    box-shadow:0 8px 24px rgba(0,0,0,0.32);
+    background:rgba(10,10,10,0.85);
+    color:#FFFFFF;
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.06em;
+    border:1.5px solid #FFFFFF;
     transition:background .2s ease, transform .2s ease;
   }
-  .yt-play-icon svg{
-    width:22px;
-    height:22px;
-    margin-left:3px;
-    fill:currentColor;
-  }
-  .yt-poster-btn:hover .yt-play-icon,
-  .yt-poster-btn:focus-visible .yt-play-icon{
+  .yt-poster-btn:hover .yt-play-pill{
     background:var(--orange);
-    transform:scale(1.08);
+    transform:translateY(-2px);
   }
 
   .project-body{
@@ -481,42 +459,35 @@
     padding:120px 0;
     border-bottom:2px solid var(--ink);
   }
-  .about-top{
+  .about-grid{
     display:grid;
-    grid-template-columns:minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap:48px 72px;
-    align-items:start;
-    padding-bottom:64px;
-    border-bottom:1px solid var(--line);
+    grid-template-columns:1fr 1fr;
+    gap:80px;
   }
+
   .about-bio p{
-    font-size:20px;
-    line-height:1.65;
-    margin-bottom:20px;
+    font-size:22px;
+    line-height:1.6;
+    margin-bottom:24px;
   }
-  .about-bio p:last-child{ margin-bottom:0; }
   .about-bio p:first-child{
     font-family:var(--font-display);
     font-weight:700;
     font-size:clamp(26px, 3vw, 34px);
-    line-height:1.25;
+    line-height:1.3;
   }
   .about-bio p .accent-blue{ color:var(--blue); }
 
-  .about-side{
-    display:flex;
-    flex-direction:column;
-    gap:36px;
-  }
-  .about-side h4,
-  .about-exp-head h4{
+  .about-side h4{
     font-family:var(--font-mono);
     font-size:13px;
     text-transform:uppercase;
     letter-spacing:0.08em;
     color:var(--grey);
-    margin-bottom:14px;
+    margin-bottom:16px;
   }
+
+  .skills-block{ margin-bottom:56px; }
   .skills-tags{
     display:flex;
     flex-wrap:wrap;
@@ -524,41 +495,38 @@
   }
   .skills-tags .tag{ font-size:13px; }
 
-  .about-exp{
-    display:grid;
-    grid-template-columns:minmax(0, 0.42fr) minmax(0, 1fr);
-    gap:32px 72px;
-    padding-top:56px;
-    align-items:start;
+  .timeline{
+    border-left:2px solid var(--ink);
+    padding-left:24px;
+    display:flex;
+    flex-direction:column;
+    gap:28px;
   }
-  .about-exp-head p{
-    font-size:14px;
-    color:var(--grey);
-    max-width:280px;
+  .timeline-item{
+    position:relative;
   }
-  .exp-list{
-    display:grid;
-    grid-template-columns:repeat(2, minmax(0, 1fr));
-    gap:20px 32px;
+  .timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-30px;
+    top:4px;
+    width:12px; height:12px;
+    background:var(--orange);
+    border-radius:50%;
   }
-  .exp-card{
-    border-top:2px solid var(--ink);
-    padding-top:16px;
-  }
-  .exp-card .years{
+  .timeline-item .years{
     font-family:var(--font-mono);
     font-size:12px;
     color:var(--blue);
     display:block;
-    margin-bottom:6px;
+    margin-bottom:4px;
   }
-  .exp-card h5{
+  .timeline-item h5{
     font-family:var(--font-display);
-    font-size:16px;
+    font-size:17px;
     font-weight:700;
-    margin-bottom:6px;
   }
-  .exp-card p{
+  .timeline-item p{
     font-size:14px;
     color:var(--grey);
   }
@@ -629,9 +597,7 @@
   ============================================================ */
   @media (max-width:900px){
     .project-grid{ grid-template-columns:repeat(2, 1fr); }
-    .about-top,
-    .about-exp{ grid-template-columns:1fr; gap:40px; }
-    .exp-list{ grid-template-columns:1fr; }
+    .about-grid{ grid-template-columns:1fr; gap:56px; }
     .contact-links{ grid-template-columns:repeat(2, 1fr); }
     .hero-top{ grid-template-columns:1fr 200px; gap:28px; }
     .hero-photo{ width:200px; height:250px; }
@@ -700,7 +666,7 @@
       </div>
 
       <div class="hero-sub">
-        <p>Hi, I'm <strong>filbert</strong> — a graphic &amp; motion designer who likes to make moving visuals that stay clean, sharp, and easy to remember.</p>
+        <p>Hi, I'm <strong>filbert</strong> a graphic &amp; motion designer who likes to make moving visuals that stay clean, sharp, and easy to remember.</p>
       </div>
 
     </div>
@@ -743,13 +709,15 @@
             </div>
           </article>
 
-          <!-- [VIDEO 3+ TEMPLATE] Copy blok di bawah kalau mau nambah video baru; JS otomatis mendeteksi semua iframe YouTube -->
-          <article class="project-card">
-            <div class="project-media"><span>VIDEO / IMAGE</span></div>
-            <div class="project-body">
-              <h3>Arka Studio Logo</h3>
-              <p>Geometric monogram and guidelines for a design &amp; development studio.</p>
-              <div class="project-meta"><span>Logo</span><span>Guidelines</span></div>
+     <!-- [VIDEO 3] PROJECT CARD — Swarnaloka 2026 -->
+          <article class="project-card" data-video-slot="2">
+            <div class="project-media">
+              <iframe src="https://www.youtube.com/embed/TkEJHQDVVrQ?si=k_KGDwDm5Gy-fdeK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <div class="project-info">
+              <h3> WhatsApp Business | Brand Stories </h3>
+              <p> 2D motion graphic project for WhatsApp business brand stories.translating the problems into clear visual narratives, developing storyboards, asset creation, and motion graphic alongside WhatsApp visuals. </p>
             </div>
           </article>
 
@@ -847,7 +815,8 @@
         <span class="eyebrow">Who I Am</span>
       </div>
 
-      <div class="about-top">
+      <div class="about-grid">
+
         <div class="about-bio">
           <p>Motion Graphic designer based in <span class="accent-blue">Gading Serpong</span>, working across VFX, Motion, and 3D.</p>
           <p>I'm an open-minded learner who is always looking for ways to improve my visual designs. My empathy helps me to communicate effectively with teams and partners, which I believe is key to successful design. I'm careful not to rush to judgement and to observe before making decisions to ensure the best possible outcome.</p>
@@ -855,6 +824,7 @@
         </div>
 
         <div class="about-side">
+
           <div class="skills-block">
             <h4>Expertise</h4>
             <div class="skills-tags">
@@ -884,18 +854,164 @@
               <span class="tag">Communication</span>
             </div>
           </div>
+
+          <div class="timeline-block">
+            <h4>Experience</h4>
+            <div class="timeline">
+
+              <div class="timeline-item">
+                <span class="years">September 2026 — Present</span>
+                <h5>Motion Design Lead in Apeplus Studio</h5>
+                <p>Leading motion graphics direction and QC, giving feedback to teammates to ensure consistent quality across projects. </p>
+              </div>
+
+              <div class="timeline-item">
+                <span class="years">June 2024 — Present</span>
+                <h5>Motion Designer in Apeplus Studio</h5>
+                <p>Full-time Motion Designer focusing primarily on 2D motion graphics, VFX and Compositing with occasional hands-on work in lightweight 3D motion. </p>
+              </div>
+
+              <div class="timeline-item">
+                <span class="years">March 2024 — May 2024</span>
+                <h5>Freelance as Motion Graphic Designer</h5>
+                <p>Worked on freelance motion graphics projects, building practical industry experience as a fresh graduate..</p>
+              </div>
+
+              <div class="timeline-item">
+                <span class="years">August 2023 — October 2023</span>
+                <h5>Internship at The One Academy as Video Editor</h5>
+                <p>Responsible for assisting the Senior Videographer on video shoots, adjusting lighting, and editing event and highlight videos for The One Academy.</p>
+              </div>
+
+            </div>
+          </div>
+
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="about-exp">
-        <div class="about-exp-head">
-          <h4>Experience</h4>
-          <p>Progression from studio execution and QC to freelance and editorial roots.</p>
-        </div>
+  <!-- ============ CONTACT / FOOTER ============ -->
+  <footer class="contact" id="contact">
+    <div class="container">
+      <h2>Let's build <br><span class="accent-blue">something bold.</span></h2>
 
-        <div class="exp-list">
-          <!-- EXPERIENCE CARD -->
-          <div class="exp-card">
-            <span class="years">September 2026 — Present</span>
-            <h5>Motion Design Lead at Apeplus Studio</h5>
-            <p>Leading motion graphics
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:filbert21r@gmail.com">Email <span class="arrow">↗</span></a>
+        <a class="contact-link" href="https://behance.net/filbertroderic" target="_blank" rel="noopener">Behance <span class="arrow">↗</span></a>
+        <a class="contact-link" href="https://linkedin.com/in/filbertkho" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
+        <a class="contact-link" href="https://instagram.com/kr_fil" target="_blank" rel="noopener">Instagram <span class="arrow">↗</span></a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 filbert. All rights reserved.</span>
+        <span>Graphic &amp; Motion Designer</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SCRIPT: mobile nav toggle & scalable single YouTube player ============ -->
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    const mediaBoxes = Array.from(document.querySelectorAll('.project-media'));
+    const videoEntries = [];
+    let activeEntry = null;
+    let switchLock = false;
+
+    function extractYouTubeId(src) {
+      if (!src) return null;
+      const match = src.match(/youtube\.com\/embed\/([^?&]+)/i);
+      return match ? match[1] : null;
+    }
+
+    function buildEmbedUrl(videoId, existingUrl) {
+      const url = new URL(`https://www.youtube.com/embed/${videoId}`);
+      url.searchParams.set('autoplay', '1');
+      if (existingUrl) {
+        const si = existingUrl.searchParams.get('si');
+        if (si) url.searchParams.set('si', si);
+      }
+      return url.toString();
+    }
+
+    function renderPoster(entry) {
+      entry.box.innerHTML = `
+        <button type="button" class="yt-poster-btn" data-video-index="${entry.index}" aria-label="Play Video ${entry.index}: ${entry.title}">
+          <img src="https://i.ytimg.com/vi/${entry.videoId}/hqdefault.jpg" alt="${entry.title}">
+          <span class="yt-play-pill">▶ PLAY · V${entry.index}</span>
+        </button>
+      `;
+
+      const btn = entry.box.querySelector('.yt-poster-btn');
+      btn.addEventListener('click', () => activateVideo(entry));
+    }
+
+    function activateVideo(targetEntry) {
+      if (switchLock) return;
+      if (activeEntry === targetEntry && targetEntry.isPlaying) return;
+
+      switchLock = true;
+
+      videoEntries.forEach((entry) => {
+        if (entry !== targetEntry && entry.isPlaying) {
+          entry.isPlaying = false;
+          renderPoster(entry);
+        }
+      });
+
+      requestAnimationFrame(() => {
+        activeEntry = targetEntry;
+        targetEntry.isPlaying = true;
+        targetEntry.box.innerHTML = `
+          <iframe
+            src="${buildEmbedUrl(targetEntry.videoId, targetEntry.originalUrl)}"
+            title="Video ${targetEntry.index} - ${targetEntry.title}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        `;
+        setTimeout(() => { switchLock = false; }, 180);
+      });
+    }
+
+    let videoCounter = 1;
+    mediaBoxes.forEach((box) => {
+      const iframe = box.querySelector('iframe[src*="youtube.com/embed"]');
+      if (!iframe) return;
+
+      const rawSrc = iframe.getAttribute('src');
+      const videoId = extractYouTubeId(rawSrc);
+      if (!videoId) return;
+
+      const card = box.closest('.project-card');
+      const title = card?.querySelector('h3')?.textContent?.trim() || `Video ${videoCounter}`;
+      const slotNumber = Number(card?.dataset.videoSlot) || videoCounter;
+
+      const entry = {
+        index: slotNumber,
+        box,
+        videoId,
+        originalUrl: new URL(rawSrc),
+        title,
+        isPlaying: false
+      };
+
+      videoEntries.push(entry);
+      renderPoster(entry);
+      videoCounter += 1;
+    });
+  </script>
+
+</body>
+</html>
