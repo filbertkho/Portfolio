@@ -380,7 +380,7 @@
     transform:scale(1.05);
   }
 
-  /* Poster facade + ikon play SVG yang jelas clickable */
+  /* Poster facade + ikon play bulat minimalis */
   .yt-poster-btn{
     position:absolute;
     inset:0;
@@ -401,13 +401,13 @@
     content:"";
     position:absolute;
     inset:0;
-    background:rgba(10,10,10,0.28);
+    background:rgba(10,10,10,0.18);
     transition:background .25s ease;
     pointer-events:none;
   }
   .yt-poster-btn:hover::after,
   .yt-poster-btn:focus-visible::after{
-    background:rgba(10,10,10,0.45);
+    background:rgba(10,10,10,0.34);
   }
   .yt-poster-btn img{
     width:100%;
@@ -415,35 +415,31 @@
     object-fit:cover;
     display:block;
   }
-  .yt-play-pill{
+  .yt-play-icon{
     position:relative;
     z-index:3;
+    width:62px;
+    height:62px;
+    border-radius:999px;
+    background:rgba(10,10,10,0.78);
+    color:var(--white);
     display:inline-flex;
     align-items:center;
-    gap:10px;
-    padding:12px 20px;
-    border-radius:999px;
-    background:var(--ink);
-    color:var(--white);
-    font-family:var(--font-mono);
-    font-size:12px;
-    font-weight:500;
-    letter-spacing:0.06em;
-    border:2px solid var(--white);
-    box-shadow:0 8px 24px rgba(0,0,0,0.35);
-    transition:background .2s ease, transform .2s ease, border-color .2s ease;
+    justify-content:center;
+    backdrop-filter:blur(4px);
+    box-shadow:0 8px 24px rgba(0,0,0,0.32);
+    transition:background .2s ease, transform .2s ease;
   }
-  .yt-play-pill svg{
-    width:14px;
-    height:14px;
+  .yt-play-icon svg{
+    width:22px;
+    height:22px;
+    margin-left:3px;
     fill:currentColor;
-    flex-shrink:0;
   }
-  .yt-poster-btn:hover .yt-play-pill,
-  .yt-poster-btn:focus-visible .yt-play-pill{
+  .yt-poster-btn:hover .yt-play-icon,
+  .yt-poster-btn:focus-visible .yt-play-icon{
     background:var(--orange);
-    border-color:var(--white);
-    transform:scale(1.06);
+    transform:scale(1.08);
   }
 
   .project-body{
@@ -902,161 +898,4 @@
           <div class="exp-card">
             <span class="years">September 2026 — Present</span>
             <h5>Motion Design Lead at Apeplus Studio</h5>
-            <p>Leading motion graphics direction and QC, giving feedback to teammates to ensure consistent quality across projects.</p>
-          </div>
-
-          <!-- EXPERIENCE CARD -->
-          <div class="exp-card">
-            <span class="years">June 2024 — August 2026</span>
-            <h5>Motion Designer at Apeplus Studio</h5>
-            <p>Full-time Motion Designer focusing primarily on 2D motion graphics, VFX and Compositing with occasional hands-on work in lightweight 3D motion.</p>
-          </div>
-
-          <!-- EXPERIENCE CARD -->
-          <div class="exp-card">
-            <span class="years">March 2024 — May 2024</span>
-            <h5>Freelance Motion Graphic Designer</h5>
-            <p>Worked on freelance motion graphics projects, building practical industry experience as a fresh graduate.</p>
-          </div>
-
-          <!-- EXPERIENCE CARD -->
-          <div class="exp-card">
-            <span class="years">August 2023 — October 2023</span>
-            <h5>Video Editor Intern at The One Academy</h5>
-            <p>Responsible for assisting the Senior Videographer on video shoots, adjusting lighting, and editing event and highlight videos for The One Academy.</p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============ CONTACT / FOOTER ============ -->
-  <footer class="contact" id="contact">
-    <div class="container">
-      <h2>Let's build <br><span class="accent-blue">something bold.</span></h2>
-
-      <div class="contact-links">
-        <a class="contact-link" href="mailto:filbert21r@gmail.com">Email <span class="arrow">↗</span></a>
-        <a class="contact-link" href="https://behance.net/filbertroderic" target="_blank" rel="noopener">Behance <span class="arrow">↗</span></a>
-        <a class="contact-link" href="https://linkedin.com/in/filbertkho" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
-        <a class="contact-link" href="https://instagram.com/kr_fil" target="_blank" rel="noopener">Instagram <span class="arrow">↗</span></a>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 filbert. All rights reserved.</span>
-        <span>Graphic &amp; Motion Designer</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ============ SCRIPT: mobile nav toggle & scalable single YouTube player ============ -->
-  <script>
-    const navToggle = document.getElementById('navToggle');
-    const navLinks = document.getElementById('navLinks');
-
-    navToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => navLinks.classList.remove('open'));
-    });
-
-    const mediaBoxes = Array.from(document.querySelectorAll('.project-media'));
-    const videoEntries = [];
-    let activeEntry = null;
-    let switchLock = false;
-
-    function extractYouTubeId(src) {
-      if (!src) return null;
-      const match = src.match(/youtube\.com\/embed\/([^?&]+)/i);
-      return match ? match[1] : null;
-    }
-
-    function buildEmbedUrl(videoId, existingUrl) {
-      const url = new URL(`https://www.youtube.com/embed/${videoId}`);
-      url.searchParams.set('autoplay', '1');
-      if (existingUrl) {
-        const si = existingUrl.searchParams.get('si');
-        if (si) url.searchParams.set('si', si);
-      }
-      return url.toString();
-    }
-
-    function renderPoster(entry) {
-      entry.box.innerHTML = `
-        <button type="button" class="yt-poster-btn" data-video-index="${entry.index}" aria-label="Play Video ${entry.index}: ${entry.title}">
-          <img src="https://i.ytimg.com/vi/${entry.videoId}/hqdefault.jpg" alt="${entry.title}">
-          <span class="yt-play-pill">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.2-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/>
-            </svg>
-            <span>PLAY · V${entry.index}</span>
-          </span>
-        </button>
-      `;
-
-      const btn = entry.box.querySelector('.yt-poster-btn');
-      btn.addEventListener('click', () => activateVideo(entry));
-    }
-
-    function activateVideo(targetEntry) {
-      if (switchLock) return;
-      if (activeEntry === targetEntry && targetEntry.isPlaying) return;
-
-      switchLock = true;
-
-      videoEntries.forEach((entry) => {
-        if (entry !== targetEntry && entry.isPlaying) {
-          entry.isPlaying = false;
-          renderPoster(entry);
-        }
-      });
-
-      requestAnimationFrame(() => {
-        activeEntry = targetEntry;
-        targetEntry.isPlaying = true;
-        targetEntry.box.innerHTML = `
-          <iframe
-            src="${buildEmbedUrl(targetEntry.videoId, targetEntry.originalUrl)}"
-            title="Video ${targetEntry.index} - ${targetEntry.title}"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        `;
-        setTimeout(() => { switchLock = false; }, 180);
-      });
-    }
-
-    let videoCounter = 1;
-    mediaBoxes.forEach((box) => {
-      const iframe = box.querySelector('iframe[src*="youtube.com/embed"]');
-      if (!iframe) return;
-
-      const rawSrc = iframe.getAttribute('src');
-      const videoId = extractYouTubeId(rawSrc);
-      if (!videoId) return;
-
-      const card = box.closest('.project-card');
-      const title = card?.querySelector('h3')?.textContent?.trim() || `Video ${videoCounter}`;
-      const slotNumber = Number(card?.dataset.videoSlot) || videoCounter;
-
-      const entry = {
-        index: slotNumber,
-        box,
-        videoId,
-        originalUrl: new URL(rawSrc),
-        title,
-        isPlaying: false
-      };
-
-      videoEntries.push(entry);
-      renderPoster(entry);
-      videoCounter += 1;
-    });
-  </script>
-
-</body>
-</html>
+            <p>Leading motion graphics
