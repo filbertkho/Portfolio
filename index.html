@@ -11,17 +11,17 @@
   FILBERT PORTFOLIO — single file build
   ------------------------------------------------------------
   HOW TO EDIT THE BASICS (no coding knowledge needed):
-  1. Your name/logo text        -> search for "filbert."
-  2. Hero headline               -> search "HERO TEXT"
-  3. Your photo on the homepage  -> search "HERO PHOTO"
-  4. Project cards + video/image -> search "PROJECT CARD" (copy/paste a whole
+1. Your name/logo text        -> search for "filbert."
+2. Hero headline               -> search "HERO TEXT"
+3. Your photo on the homepage  -> search "HERO PHOTO"
+4. Project cards + video/image -> search "PROJECT CARD" (copy/paste a whole
                                      <article class="project-card"> block to add more)
-  5. About bio text               -> search "ABOUT BIO"
-  6. Expertise tags               -> search "EXPERTISE TAG"
-  7. Skills/software tags         -> search "SKILL TAG"
-  8. Timeline / experience        -> search "TIMELINE ITEM"
-  9. Contact links (email etc.)   -> search "CONTACT LINK"
-  10. Colors                      -> search ":root" (top of the CSS) and change
+5. About bio text               -> search "ABOUT BIO"
+6. Expertise tags               -> search "EXPERTISE TAG"
+7. Skills/software tags         -> search "SKILL TAG"
+8. Timeline / experience        -> search "TIMELINE ITEM"
+9. Contact links (email etc.)   -> search "CONTACT LINK"
+10. Colors                      -> search ":root" (top of the CSS) and change
                                      the hex codes there — everything updates.
 
   INTERACTIVE HOVER EFFECTS:
@@ -183,8 +183,8 @@
     grid-template-columns:1fr auto;
     align-items:end;
     gap:32px;
-    margin-bottom: 10px; /* 🛠️ Ubah ke 20px (atau sesuaikan lagi kalau mau lebih rapat) */
-}
+    margin-bottom: 10px;
+  }
   .hero-tag{
     font-family:var(--font-mono);
     font-size:14px;
@@ -196,14 +196,14 @@
 /* HERO PHOTO — the photo of you sits beside the headline */
 .hero-top {
   display: grid;
-  grid-template-columns: 1fr 450px; /* Ditambah lebarnya sedikit jadi 450px agar landscape-nya makin pas */
+  grid-template-columns: 1fr 450px;
   gap: 48px;
   align-items: end;
   margin-bottom: 56px;
 }
 .hero-photo {
   width: 100%;
-  height: 350px; /* Diturunkan ke 280px agar bentuknya jadi landscape dan teks otomatis naik ke atas */
+  height: 350px;
   border: 2px solid var(--ink);
   border-radius: 16px;
   overflow: hidden;
@@ -316,11 +316,6 @@
     gap:var(--gap);
   }
 
-  /* PROJECT CARD — duplicate this whole <article> block to add a new project.
-     PROJECT MEDIA: inside .project-media, replace the placeholder <span> with either:
-       - a YouTube embed:  <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe>
-       - your own image:   <img src="your-image.jpg" alt="Project name">
-     Both will automatically fill the landscape frame and crop nicely. */
   .project-card{
     border:2px solid var(--ink);
     border-radius:16px;
@@ -343,13 +338,12 @@
     overflow:hidden;
   }
 
-  /* Tulis tepat di bawah selector .project-media { ... } yang sudah ada */
-.project-media iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-  
+  .project-media iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
   /* alternate media colors so the grid doesn't feel monotone (only visible on placeholders) */
   .project-card:nth-child(3n+2) .project-media{ background:var(--orange); }
   .project-card:nth-child(3n+3) .project-media{ background:var(--ink); }
@@ -370,8 +364,6 @@
     background-size:24px 24px;
     pointer-events:none;
   }
-  /* once you swap the placeholder <span> for a real <img> or <iframe>, these rules
-     make it fill the frame and gently zoom on hover */
   .project-media img,
   .project-media iframe{
     width:100%;
@@ -429,15 +421,23 @@
   }
   .about-grid{
     display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:80px;
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr);
+    gap:64px 80px;
+    align-items:start;
   }
 
+  .about-bio{
+    position:sticky;
+    top:108px;
+  }
   .about-bio p{
     /* ABOUT BIO: replace this text with your own introduction */
     font-size:22px;
     line-height:1.6;
     margin-bottom:24px;
+  }
+  .about-bio p:last-child{
+    margin-bottom:0;
   }
   .about-bio p:first-child{
     font-family:var(--font-display);
@@ -456,7 +456,8 @@
     margin-bottom:16px;
   }
 
-  .skills-block{ margin-bottom:56px; }
+  .skills-block{ margin-bottom:44px; }
+  .skills-block:last-child{ margin-bottom:0; }
   .skills-tags{
     display:flex;
     flex-wrap:wrap;
@@ -465,12 +466,28 @@
   /* SKILL TAG — copy a <span class="tag"> to add more software/skills */
   .skills-tags .tag{ font-size:13px; }
 
+  .experience-band{
+    margin-top:64px;
+    padding-top:48px;
+    border-top:1px solid var(--line);
+  }
+  .experience-band h4{
+    font-family:var(--font-mono);
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--grey);
+    margin-bottom:28px;
+  }
+  .experience-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:28px 48px;
+  }
+
   .timeline{
     border-left:2px solid var(--ink);
     padding-left:24px;
-    display:flex;
-    flex-direction:column;
-    gap:28px;
   }
   /* TIMELINE ITEM — duplicate this block to add another role */
   .timeline-item{
@@ -496,6 +513,7 @@
     font-family:var(--font-display);
     font-size:17px;
     font-weight:700;
+    margin-bottom:4px;
   }
   .timeline-item p{
     font-size:14px;
@@ -554,18 +572,15 @@
   }
 
   .project-info {
-  padding: 24px; /* Memberikan jarak aman di semua sisi (atas, kanan, bawah, kiri) */
-}
-
-/* Biar jarak antar teks di dalamnya juga rapi */
-.project-info h3 {
-  margin-top: 0;
-  margin-bottom: 8px;
-}
-
-.project-info p {
-  margin: 0;
-}
+    padding: 24px;
+  }
+  .project-info h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+  .project-info p {
+    margin: 0;
+  }
 
   /* ============================================================
      RESPONSIVE
@@ -573,6 +588,8 @@
   @media (max-width:900px){
     .project-grid{ grid-template-columns:repeat(2, 1fr); }
     .about-grid{ grid-template-columns:1fr; gap:56px; }
+    .about-bio{ position:static; }
+    .experience-grid{ grid-template-columns:1fr; }
     .contact-links{ grid-template-columns:repeat(2, 1fr); }
     .hero-top{ grid-template-columns:1fr 200px; gap:28px; }
     .hero-photo{ width:200px; height:250px; }
@@ -632,7 +649,7 @@
 
         <!-- HERO PHOTO: replace src="" below with the path/URL to your own photo -->
         <div class="hero-photo">
-       <img src="https://raw.githubusercontent.com/filbertkho/Portfolio/main/Filbert.jpeg" alt="HI THERE!">
+          <img src="https://raw.githubusercontent.com/filbertkho/Portfolio/main/Filbert.jpeg" alt="HI THERE!">
           <span class="hero-photo-tag">It's me</span>
         </div>
       </div>
@@ -663,28 +680,24 @@
         <div class="group-label">MOTION GRAPHICS</div>
         <div class="project-grid">
 
-          <!-- PROJECT CARD
-               To embed a YouTube video, replace the line below with:
-               <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen title="Studio Sundo Identity"></iframe>
-               To use your own image instead:
-               <img src="your-image.jpg" alt="Studio Sundo Identity">
-          -->
-         <article class="project-card">
-          <div class="project-media">
-            <iframe src="https://www.youtube.com/embed/yIZM49OPORc?si=CdKTx04N8OvKtyeK" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
-  
-          <div class="project-info">
-            <h3>Kartini Woman of Changes</h3>
-            <p>Educational Campaign Motion Graphic Video for Woman in Indonesia, this Project is my Final Year Project in The One Academy</p>
-          </div>
-         </article>
+          <!-- PROJECT CARD -->
+          <article class="project-card">
+            <div class="project-media">
+              <iframe src="https://www.youtube.com/embed/yIZM49OPORc?si=CdKTx04N8OvKtyeK" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <div class="project-info">
+              <h3>Kartini Woman of Changes</h3>
+              <p>Educational Campaign Motion Graphic Video for Woman in Indonesia, this Project is my Final Year Project in The One Academy</p>
+            </div>
+          </article>
+
           <!-- PROJECT CARD -->
           <article class="project-card">
             <div class="project-media"><span>VIDEO / IMAGE</span></div>
             <div class="project-body">
               <h3>Arka Studio Logo</h3>
-              <p>Geometric monogram and guidelines for a design & development studio.</p>
+              <p>Geometric monogram and guidelines for a design &amp; development studio.</p>
               <div class="project-meta"><span>Logo</span><span>Guidelines</span></div>
             </div>
           </article>
@@ -804,10 +817,10 @@
             <h4>Expertise</h4>
             <div class="skills-tags">
               <!-- EXPERTISE TAG -->
-              <span class="tag filled">2D & 2.5D Motion Graphics</span>
+              <span class="tag filled">2D &amp; 2.5D Motion Graphics</span>
               <span class="tag">VFX</span>
               <span class="tag">Compositing</span>
-              <span class="tag">Rotoscopping & Clean Up</span>
+              <span class="tag">Rotoscoping &amp; Clean Up</span>
               <span class="tag">Video Editing</span>
               <span class="tag">2D Asset Creation</span>
               <span class="tag">Photography</span>
@@ -832,43 +845,44 @@
             </div>
           </div>
 
-          <div class="timeline-block">
-            <h4>Experience</h4>
-            <div class="timeline">
+        </div>
+      </div>
 
-              <!-- TIMELINE ITEM -->
-              <div class="timeline-item">
-                <span class="years">September 2026 — Present</span>
-                <h5>Motion Design Lead in Apeplus Studio</h5>
-                <p>Leading motion graphics direction and QC, giving feedback to teammates to ensure consistent quality across projects. </p>
-              </div>
-              
-              <!-- TIMELINE ITEM -->
-              <div class="timeline-item">
-                <span class="years">June 2024 — Present</span>
-                <h5>Motion Designer in Apeplus Studio</h5>
-                <p>Full-time Motion Designer focusing primarily on 2D motion graphics, VFX and Compositing with occasional hands-on work in lightweight 3D motion. </p>
-              </div>
+      <div class="experience-band">
+        <h4>Experience</h4>
+        <div class="timeline experience-grid">
 
-              <!-- TIMELINE ITEM -->
-              <div class="timeline-item">
-                <span class="years">March 2024 — May 2024</span>
-                <h5>Freelance as Motion Graphic Designer</h5>
-                <p>Worked on freelance motion graphics projects, building practical industry experience as a fresh graduate..</p>
-              </div>
+          <!-- TIMELINE ITEM -->
+          <div class="timeline-item">
+            <span class="years">September 2026 — Present</span>
+            <h5>Motion Design Lead at Apeplus Studio</h5>
+            <p>Leading motion graphics direction and QC, giving feedback to teammates to ensure consistent quality across projects.</p>
+          </div>
 
-              <!-- TIMELINE ITEM -->
-              <div class="timeline-item">
-                <span class="years">August 2023 — October 2023</span>
-                <h5>Internship at The One Academy as Video Editor</h5>
-                <p>Responsible for assisting the Senior Videographer on video shoots, adjusting lighting, and editing event and highlight videos for The One Academy.</p>
-              </div>
+          <!-- TIMELINE ITEM -->
+          <div class="timeline-item">
+            <span class="years">June 2024 — August 2026</span>
+            <h5>Motion Designer at Apeplus Studio</h5>
+            <p>Full-time Motion Designer focusing primarily on 2D motion graphics, VFX and Compositing with occasional hands-on work in lightweight 3D motion.</p>
+          </div>
 
-            </div>
+          <!-- TIMELINE ITEM -->
+          <div class="timeline-item">
+            <span class="years">March 2024 — May 2024</span>
+            <h5>Freelance Motion Graphic Designer</h5>
+            <p>Worked on freelance motion graphics projects, building practical industry experience as a fresh graduate.</p>
+          </div>
+
+          <!-- TIMELINE ITEM -->
+          <div class="timeline-item">
+            <span class="years">August 2023 — October 2023</span>
+            <h5>Video Editor Intern at The One Academy</h5>
+            <p>Responsible for assisting the Senior Videographer on video shoots, adjusting lighting, and editing event and highlight videos for The One Academy.</p>
           </div>
 
         </div>
       </div>
+
     </div>
   </section>
 
