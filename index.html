@@ -193,25 +193,25 @@
     max-width:220px;
   }
 
-/* HERO PHOTO — the photo of you sits beside the headline */
-.hero-top {
-  display: grid;
-  grid-template-columns: 1fr 450px;
-  gap: 48px;
-  align-items: end;
-  margin-bottom: 56px;
-}
-.hero-photo {
-  width: 100%;
-  height: 350px;
-  border: 2px solid var(--ink);
-  border-radius: 16px;
-  overflow: hidden;
-  position: relative;
-  background: var(--blue);
-  flex-shrink: 0;
-  cursor: pointer;
-}
+  /* HERO PHOTO — the photo of you sits beside the headline */
+  .hero-top {
+    display: grid;
+    grid-template-columns: 1fr 450px;
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 56px;
+  }
+  .hero-photo {
+    width: 100%;
+    height: 350px;
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    background: var(--blue);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
   .hero-photo img{
     width:100%;
     height:100%;
@@ -380,7 +380,7 @@
     transform:scale(1.05);
   }
 
-  /* Poster facade untuk video YouTube (otomatis dipasang oleh JS untuk semua iframe YouTube) */
+  /* Poster facade + ikon play SVG yang jelas clickable */
   .yt-poster-btn{
     position:absolute;
     inset:0;
@@ -397,6 +397,18 @@
     justify-content:center;
     transform:translateZ(0);
   }
+  .yt-poster-btn::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(10,10,10,0.28);
+    transition:background .25s ease;
+    pointer-events:none;
+  }
+  .yt-poster-btn:hover::after,
+  .yt-poster-btn:focus-visible::after{
+    background:rgba(10,10,10,0.45);
+  }
   .yt-poster-btn img{
     width:100%;
     height:100%;
@@ -404,20 +416,34 @@
     display:block;
   }
   .yt-play-pill{
-    position:absolute;
-    padding:10px 18px;
+    position:relative;
+    z-index:3;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 20px;
     border-radius:999px;
-    background:rgba(10,10,10,0.85);
-    color:#FFFFFF;
+    background:var(--ink);
+    color:var(--white);
     font-family:var(--font-mono);
     font-size:12px;
+    font-weight:500;
     letter-spacing:0.06em;
-    border:1.5px solid #FFFFFF;
-    transition:background .2s ease, transform .2s ease;
+    border:2px solid var(--white);
+    box-shadow:0 8px 24px rgba(0,0,0,0.35);
+    transition:background .2s ease, transform .2s ease, border-color .2s ease;
   }
-  .yt-poster-btn:hover .yt-play-pill{
+  .yt-play-pill svg{
+    width:14px;
+    height:14px;
+    fill:currentColor;
+    flex-shrink:0;
+  }
+  .yt-poster-btn:hover .yt-play-pill,
+  .yt-poster-btn:focus-visible .yt-play-pill{
     background:var(--orange);
-    transform:translateY(-2px);
+    border-color:var(--white);
+    transform:scale(1.06);
   }
 
   .project-body{
@@ -459,35 +485,42 @@
     padding:120px 0;
     border-bottom:2px solid var(--ink);
   }
-  .about-grid{
+  .about-top{
     display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:80px;
+    grid-template-columns:minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap:48px 72px;
+    align-items:start;
+    padding-bottom:64px;
+    border-bottom:1px solid var(--line);
   }
-
   .about-bio p{
-    font-size:22px;
-    line-height:1.6;
-    margin-bottom:24px;
+    font-size:20px;
+    line-height:1.65;
+    margin-bottom:20px;
   }
+  .about-bio p:last-child{ margin-bottom:0; }
   .about-bio p:first-child{
     font-family:var(--font-display);
     font-weight:700;
     font-size:clamp(26px, 3vw, 34px);
-    line-height:1.3;
+    line-height:1.25;
   }
   .about-bio p .accent-blue{ color:var(--blue); }
 
-  .about-side h4{
+  .about-side{
+    display:flex;
+    flex-direction:column;
+    gap:36px;
+  }
+  .about-side h4,
+  .about-exp-head h4{
     font-family:var(--font-mono);
     font-size:13px;
     text-transform:uppercase;
     letter-spacing:0.08em;
     color:var(--grey);
-    margin-bottom:16px;
+    margin-bottom:14px;
   }
-
-  .skills-block{ margin-bottom:56px; }
   .skills-tags{
     display:flex;
     flex-wrap:wrap;
@@ -495,38 +528,41 @@
   }
   .skills-tags .tag{ font-size:13px; }
 
-  .timeline{
-    border-left:2px solid var(--ink);
-    padding-left:24px;
-    display:flex;
-    flex-direction:column;
-    gap:28px;
+  .about-exp{
+    display:grid;
+    grid-template-columns:minmax(0, 0.42fr) minmax(0, 1fr);
+    gap:32px 72px;
+    padding-top:56px;
+    align-items:start;
   }
-  .timeline-item{
-    position:relative;
+  .about-exp-head p{
+    font-size:14px;
+    color:var(--grey);
+    max-width:280px;
   }
-  .timeline-item::before{
-    content:"";
-    position:absolute;
-    left:-30px;
-    top:4px;
-    width:12px; height:12px;
-    background:var(--orange);
-    border-radius:50%;
+  .exp-list{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:20px 32px;
   }
-  .timeline-item .years{
+  .exp-card{
+    border-top:2px solid var(--ink);
+    padding-top:16px;
+  }
+  .exp-card .years{
     font-family:var(--font-mono);
     font-size:12px;
     color:var(--blue);
     display:block;
-    margin-bottom:4px;
+    margin-bottom:6px;
   }
-  .timeline-item h5{
+  .exp-card h5{
     font-family:var(--font-display);
-    font-size:17px;
+    font-size:16px;
     font-weight:700;
+    margin-bottom:6px;
   }
-  .timeline-item p{
+  .exp-card p{
     font-size:14px;
     color:var(--grey);
   }
@@ -597,7 +633,9 @@
   ============================================================ */
   @media (max-width:900px){
     .project-grid{ grid-template-columns:repeat(2, 1fr); }
-    .about-grid{ grid-template-columns:1fr; gap:56px; }
+    .about-top,
+    .about-exp{ grid-template-columns:1fr; gap:40px; }
+    .exp-list{ grid-template-columns:1fr; }
     .contact-links{ grid-template-columns:repeat(2, 1fr); }
     .hero-top{ grid-template-columns:1fr 200px; gap:28px; }
     .hero-photo{ width:200px; height:250px; }
@@ -813,8 +851,7 @@
         <span class="eyebrow">Who I Am</span>
       </div>
 
-      <div class="about-grid">
-
+      <div class="about-top">
         <div class="about-bio">
           <p>Motion Graphic designer based in <span class="accent-blue">Gading Serpong</span>, working across VFX, Motion, and 3D.</p>
           <p>I'm an open-minded learner who is always looking for ways to improve my visual designs. My empathy helps me to communicate effectively with teams and partners, which I believe is key to successful design. I'm careful not to rush to judgement and to observe before making decisions to ensure the best possible outcome.</p>
@@ -822,7 +859,6 @@
         </div>
 
         <div class="about-side">
-
           <div class="skills-block">
             <h4>Expertise</h4>
             <div class="skills-tags">
@@ -852,40 +888,46 @@
               <span class="tag">Communication</span>
             </div>
           </div>
-
-          <div class="timeline-block">
-            <h4>Experience</h4>
-            <div class="timeline">
-
-              <div class="timeline-item">
-                <span class="years">September 2026 — Present</span>
-                <h5>Motion Design Lead in Apeplus Studio</h5>
-                <p>Leading motion graphics direction and QC, giving feedback to teammates to ensure consistent quality across projects. </p>
-              </div>
-
-              <div class="timeline-item">
-                <span class="years">June 2024 — Present</span>
-                <h5>Motion Designer in Apeplus Studio</h5>
-                <p>Full-time Motion Designer focusing primarily on 2D motion graphics, VFX and Compositing with occasional hands-on work in lightweight 3D motion. </p>
-              </div>
-
-              <div class="timeline-item">
-                <span class="years">March 2024 — May 2024</span>
-                <h5>Freelance as Motion Graphic Designer</h5>
-                <p>Worked on freelance motion graphics projects, building practical industry experience as a fresh graduate..</p>
-              </div>
-
-              <div class="timeline-item">
-                <span class="years">August 2023 — October 2023</span>
-                <h5>Internship at The One Academy as Video Editor</h5>
-                <p>Responsible for assisting the Senior Videographer on video shoots, adjusting lighting, and editing event and highlight videos for The One Academy.</p>
-              </div>
-
-            </div>
-          </div>
-
         </div>
       </div>
+
+      <div class="about-exp">
+        <div class="about-exp-head">
+          <h4>Experience</h4>
+          <p>Progression from studio execution and QC to freelance and editorial roots.</p>
+        </div>
+
+        <div class="exp-list">
+          <!-- EXPERIENCE CARD -->
+          <div class="exp-card">
+            <span class="years">September 2026 — Present</span>
+            <h5>Motion Design Lead at Apeplus Studio</h5>
+            <p>Leading motion graphics direction and QC, giving feedback to teammates to ensure consistent quality across projects.</p>
+          </div>
+
+          <!-- EXPERIENCE CARD -->
+          <div class="exp-card">
+            <span class="years">June 2024 — August 2026</span>
+            <h5>Motion Designer at Apeplus Studio</h5>
+            <p>Full-time Motion Designer focusing primarily on 2D motion graphics, VFX and Compositing with occasional hands-on work in lightweight 3D motion.</p>
+          </div>
+
+          <!-- EXPERIENCE CARD -->
+          <div class="exp-card">
+            <span class="years">March 2024 — May 2024</span>
+            <h5>Freelance Motion Graphic Designer</h5>
+            <p>Worked on freelance motion graphics projects, building practical industry experience as a fresh graduate.</p>
+          </div>
+
+          <!-- EXPERIENCE CARD -->
+          <div class="exp-card">
+            <span class="years">August 2023 — October 2023</span>
+            <h5>Video Editor Intern at The One Academy</h5>
+            <p>Responsible for assisting the Senior Videographer on video shoots, adjusting lighting, and editing event and highlight videos for The One Academy.</p>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -946,7 +988,12 @@
       entry.box.innerHTML = `
         <button type="button" class="yt-poster-btn" data-video-index="${entry.index}" aria-label="Play Video ${entry.index}: ${entry.title}">
           <img src="https://i.ytimg.com/vi/${entry.videoId}/hqdefault.jpg" alt="${entry.title}">
-          <span class="yt-play-pill">▶ PLAY · V${entry.index}</span>
+          <span class="yt-play-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11.2-6.86a1 1 0 0 0 0-1.72L9.52 4.28A1 1 0 0 0 8 5.14Z"/>
+            </svg>
+            <span>PLAY · V${entry.index}</span>
+          </span>
         </button>
       `;
 
