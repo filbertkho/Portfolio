@@ -183,7 +183,7 @@
     grid-template-columns:1fr auto;
     align-items:end;
     gap:32px;
-    margin-bottom: 10px; /* 🛠️ Ubah ke 20px (atau sesuaikan lagi kalau mau lebih rapat) */
+    margin-bottom: 10px;
   }
   .hero-tag{
     font-family:var(--font-mono);
@@ -196,14 +196,14 @@
 /* HERO PHOTO — the photo of you sits beside the headline */
 .hero-top {
   display: grid;
-  grid-template-columns: 1fr 450px; /* Ditambah lebarnya sedikit jadi 450px agar landscape-nya makin pas */
+  grid-template-columns: 1fr 450px;
   gap: 48px;
   align-items: end;
   margin-bottom: 56px;
 }
 .hero-photo {
   width: 100%;
-  height: 350px; /* Diturunkan ke 280px agar bentuknya jadi landscape dan teks otomatis naik ke atas */
+  height: 350px;
   border: 2px solid var(--ink);
   border-radius: 16px;
   overflow: hidden;
@@ -219,7 +219,6 @@
     display:block;
     transition:transform .4s ease, filter .4s ease;
   }
-  /* HOVER EFFECT: photo zooms in slightly and the tag color flips blue -> orange */
   .hero-photo:hover img{
     transform:scale(1.08);
     filter:saturate(1.15);
@@ -240,7 +239,6 @@
   }
   .hero-photo:hover .hero-photo-tag{ background:var(--blue); }
   .hero h1{
-    /* HERO TEXT: edit the headline below */
     font-family:var(--font-display);
     font-weight:700;
     font-size:clamp(52px, 9vw, 128px);
@@ -255,7 +253,6 @@
     max-width:640px;
     color:var(--ink);
   }
-  /* TAG — used for skills/expertise pills. Hover fills the pill with color. */
   .tag{
     font-family:var(--font-mono);
     font-size:13px;
@@ -269,7 +266,6 @@
     background:var(--ink);
     color:var(--white);
   }
-  /* HOVER EFFECT: plain tags fill blue, already-filled tags flip to orange */
   .tag:hover{
     background:var(--blue);
     border-color:var(--blue);
@@ -316,15 +312,11 @@
     gap:var(--gap);
   }
 
-  /* PROJECT CARD — duplicate this whole <article> block to add a new project.
-     PROJECT MEDIA: inside .project-media, replace the placeholder <span> with either:
-- a YouTube embed:  <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe>
-- your own image:   <img src="your-image.jpg" alt="Project name">
-     Both will automatically fill the landscape frame and crop nicely. */
   .project-card{
     border:2px solid var(--ink);
     border-radius:16px;
     overflow:hidden;
+    isolation:isolate;
     display:flex;
     flex-direction:column;
     transition:transform .2s ease, box-shadow .2s ease;
@@ -335,7 +327,7 @@
   }
   .project-media{
     aspect-ratio:16/9;
-    background:var(--blue);
+    background:var(--ink);
     position:relative;
     display:flex;
     align-items:center;
@@ -343,15 +335,16 @@
     overflow:hidden;
   }
 
-  .project-media iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
+  /* Warna placeholder hanya untuk kartu yang masih kosong (tanpa video/poster) */
+  .project-card:not(:has(iframe)):not(:has(.yt-poster-btn)) .project-media{
+    background:var(--blue);
   }
-
-  /* alternate media colors so the grid doesn't feel monotone (only visible on placeholders) */
-  .project-card:nth-child(3n+2) .project-media{ background:var(--orange); }
-  .project-card:nth-child(3n+3) .project-media{ background:var(--ink); }
+  .project-card:not(:has(iframe)):not(:has(.yt-poster-btn)):nth-child(3n+2) .project-media{
+    background:var(--orange);
+  }
+  .project-card:not(:has(iframe)):not(:has(.yt-poster-btn)):nth-child(3n+3) .project-media{
+    background:var(--ink);
+  }
 
   .project-media span{
     font-family:var(--font-mono);
@@ -371,26 +364,30 @@
   }
   .project-media img,
   .project-media iframe{
-    width:100%;
-    height:100%;
+    position:absolute;
+    inset:0;
+    width:calc(100% + 2px);
+    height:calc(100% + 2px);
+    margin:-1px;
     object-fit:cover;
     border:0;
     display:block;
-    position:relative;
     z-index:1;
+    transform:translateZ(0);
     transition:transform .4s ease;
   }
-  /* Hanya img yang zoom saat hover agar kontrol YouTube iframe tidak terganggu */
   .project-card:hover .project-media img{
     transform:scale(1.05);
   }
 
   /* Poster facade untuk video YouTube (otomatis dipasang oleh JS untuk semua iframe YouTube) */
   .yt-poster-btn{
-    position:relative;
+    position:absolute;
+    inset:0;
     z-index:2;
-    width:100%;
-    height:100%;
+    width:calc(100% + 2px);
+    height:calc(100% + 2px);
+    margin:-1px;
     border:0;
     padding:0;
     background:#0A0A0A;
@@ -398,6 +395,7 @@
     display:flex;
     align-items:center;
     justify-content:center;
+    transform:translateZ(0);
   }
   .yt-poster-btn img{
     width:100%;
@@ -468,7 +466,6 @@
   }
 
   .about-bio p{
-    /* ABOUT BIO: replace this text with your own introduction */
     font-size:22px;
     line-height:1.6;
     margin-bottom:24px;
@@ -496,7 +493,6 @@
     flex-wrap:wrap;
     gap:10px;
   }
-  /* SKILL TAG — copy a <span class="tag"> to add more software/skills */
   .skills-tags .tag{ font-size:13px; }
 
   .timeline{
@@ -506,7 +502,6 @@
     flex-direction:column;
     gap:28px;
   }
-  /* TIMELINE ITEM — duplicate this block to add another role */
   .timeline-item{
     position:relative;
   }
@@ -557,7 +552,6 @@
     grid-template-columns:repeat(4, 1fr);
     border-top:2px solid var(--ink);
   }
-  /* CONTACT LINK — duplicate an <a class="contact-link"> to add more platforms */
   .contact-link{
     padding:28px 12px;
     border-right:2px solid var(--ink);
@@ -588,15 +582,12 @@
   }
 
   .project-info {
-    padding: 24px; /* Memberikan jarak aman di semua sisi (atas, kanan, bawah, kiri) */
+    padding: 24px;
   }
-
-  /* Biar jarak antar teks di dalamnya juga rapi */
   .project-info h3 {
     margin-top: 0;
     margin-bottom: 8px;
   }
-
   .project-info p {
     margin: 0;
   }
@@ -658,13 +649,11 @@
     <div class="container">
 
       <div class="hero-top">
-        <!-- HERO TEXT: edit the headline lines below -->
         <h1>
           <span class="accent-orange"> MOTION &amp;</span><br>
           <span class="accent-blue">GRAPHIC<br>DESIGNER.</span>
         </h1>
 
-        <!-- HERO PHOTO: replace src="" below with the path/URL to your own photo -->
         <div class="hero-photo">
           <img src="https://raw.githubusercontent.com/filbertkho/Portfolio/main/Filbert.jpeg" alt="HI THERE!">
           <span class="hero-photo-tag">It's me</span>
@@ -676,7 +665,6 @@
         <p class="hero-tag">Based in Gading Serpong — <br>available worldwide, 2024/25</p>
       </div>
 
-      <!-- HERO INTRO: keep this short — full bio + skills now live in the About section -->
       <div class="hero-sub">
         <p>Hi, I'm <strong>filbert</strong> — a graphic &amp; motion designer who likes to make moving visuals that stay clean, sharp, and easy to remember.</p>
       </div>
@@ -749,7 +737,6 @@
         <div class="group-label">Motion &amp; 3D</div>
         <div class="project-grid">
 
-          <!-- PROJECT CARD -->
           <article class="project-card">
             <div class="project-media"><span>VIDEO / IMAGE</span></div>
             <div class="project-body">
@@ -759,7 +746,6 @@
             </div>
           </article>
 
-          <!-- PROJECT CARD -->
           <article class="project-card">
             <div class="project-media"><span>VIDEO / IMAGE</span></div>
             <div class="project-body">
@@ -769,7 +755,6 @@
             </div>
           </article>
 
-          <!-- PROJECT CARD -->
           <article class="project-card">
             <div class="project-media"><span>VIDEO / IMAGE</span></div>
             <div class="project-body">
@@ -787,7 +772,6 @@
         <div class="group-label">Social &amp; Editorial</div>
         <div class="project-grid">
 
-          <!-- PROJECT CARD -->
           <article class="project-card">
             <div class="project-media"><span>VIDEO / IMAGE</span></div>
             <div class="project-body">
@@ -797,7 +781,6 @@
             </div>
           </article>
 
-          <!-- PROJECT CARD -->
           <article class="project-card">
             <div class="project-media"><span>VIDEO / IMAGE</span></div>
             <div class="project-body">
@@ -807,7 +790,6 @@
             </div>
           </article>
 
-          <!-- PROJECT CARD -->
           <article class="project-card">
             <div class="project-media"><span>VIDEO / IMAGE</span></div>
             <div class="project-body">
@@ -834,7 +816,6 @@
       <div class="about-grid">
 
         <div class="about-bio">
-          <!-- ABOUT BIO: edit these paragraphs -->
           <p>Motion Graphic designer based in <span class="accent-blue">Gading Serpong</span>, working across VFX, Motion, and 3D.</p>
           <p>I'm an open-minded learner who is always looking for ways to improve my visual designs. My empathy helps me to communicate effectively with teams and partners, which I believe is key to successful design. I'm careful not to rush to judgement and to observe before making decisions to ensure the best possible outcome.</p>
           <p>Outside of client work I keep a running practice of small type and motion studies, mostly as an excuse to keep learning new tools.</p>
@@ -845,7 +826,6 @@
           <div class="skills-block">
             <h4>Expertise</h4>
             <div class="skills-tags">
-              <!-- EXPERTISE TAG -->
               <span class="tag filled">2D &amp; 2.5D Motion Graphics</span>
               <span class="tag">VFX</span>
               <span class="tag">Compositing</span>
@@ -860,7 +840,6 @@
           <div class="skills-block">
             <h4>Skills &amp; Software</h4>
             <div class="skills-tags">
-              <!-- SKILL TAG -->
               <span class="tag">After Effects</span>
               <span class="tag">Premiere Pro</span>
               <span class="tag">Illustrator</span>
@@ -878,28 +857,24 @@
             <h4>Experience</h4>
             <div class="timeline">
 
-              <!-- TIMELINE ITEM -->
               <div class="timeline-item">
                 <span class="years">September 2026 — Present</span>
                 <h5>Motion Design Lead in Apeplus Studio</h5>
                 <p>Leading motion graphics direction and QC, giving feedback to teammates to ensure consistent quality across projects. </p>
               </div>
 
-              <!-- TIMELINE ITEM -->
               <div class="timeline-item">
                 <span class="years">June 2024 — Present</span>
                 <h5>Motion Designer in Apeplus Studio</h5>
                 <p>Full-time Motion Designer focusing primarily on 2D motion graphics, VFX and Compositing with occasional hands-on work in lightweight 3D motion. </p>
               </div>
 
-              <!-- TIMELINE ITEM -->
               <div class="timeline-item">
                 <span class="years">March 2024 — May 2024</span>
                 <h5>Freelance as Motion Graphic Designer</h5>
                 <p>Worked on freelance motion graphics projects, building practical industry experience as a fresh graduate..</p>
               </div>
 
-              <!-- TIMELINE ITEM -->
               <div class="timeline-item">
                 <span class="years">August 2023 — October 2023</span>
                 <h5>Internship at The One Academy as Video Editor</h5>
@@ -920,7 +895,6 @@
       <h2>Let's build <br><span class="accent-blue">something bold.</span></h2>
 
       <div class="contact-links">
-        <!-- CONTACT LINK: replace href + label with your own -->
         <a class="contact-link" href="mailto:filbert21r@gmail.com">Email <span class="arrow">↗</span></a>
         <a class="contact-link" href="https://behance.net/filbertroderic" target="_blank" rel="noopener">Behance <span class="arrow">↗</span></a>
         <a class="contact-link" href="https://linkedin.com/in/filbertkho" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
@@ -943,13 +917,10 @@
       navLinks.classList.toggle('open');
     });
 
-    // close mobile menu after a link is tapped
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
 
-    // Scalable single-video switcher:
-    // Otomatis mendeteksi SEMUA iframe YouTube di dalam .project-media (Video 1, Video 2, Video 3, dst.)
     const mediaBoxes = Array.from(document.querySelectorAll('.project-media'));
     const videoEntries = [];
     let activeEntry = null;
@@ -989,7 +960,6 @@
 
       switchLock = true;
 
-      // Reset semua video lain kembali ke poster agar tidak bentrok / layar hitam
       videoEntries.forEach((entry) => {
         if (entry !== targetEntry && entry.isPlaying) {
           entry.isPlaying = false;
@@ -1007,7 +977,6 @@
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
-            style="width:100%; height:100%; border:0; display:block; position:relative; z-index:2;"
           ></iframe>
         `;
         setTimeout(() => { switchLock = false; }, 180);
