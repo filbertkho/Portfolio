@@ -33,7 +33,7 @@
 <!-- Fonts: Space Grotesk = bold display headlines, Inter = body text, JetBrains Mono = labels/tags -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 
@@ -285,6 +285,39 @@
 
   .project-group{ margin-bottom:56px; }
   .project-group:last-child{ margin-bottom:0; }
+
+  .more-projects{
+    display:none;
+    margin-top:56px;
+  }
+  .more-projects.open{
+    display:block;
+  }
+  .see-more-wrap{
+    display:flex;
+    justify-content:center;
+    margin-top:48px;
+  }
+  .see-more-btn{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:12px 28px;
+    border:2px solid var(--ink);
+    border-radius:100px;
+    background:var(--white);
+    color:var(--ink);
+    cursor:pointer;
+    transition:background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .see-more-btn:hover{
+    background:var(--blue);
+    border-color:var(--blue);
+    color:var(--white);
+    transform:translateY(-2px);
+    box-shadow:4px 4px 0 var(--ink);
+  }
 
   .group-label{
     font-family:var(--font-mono);
@@ -565,7 +598,7 @@
     transition:background .2s ease, color .2s ease;
   }
   .contact-link:last-child{ border-right:none; }
-.contact-link:hover{
+  .contact-link:hover{
     background:var(--blue);
     color:var(--white);
   }
@@ -681,7 +714,7 @@
         <span class="eyebrow">2024 — Present</span>
       </div>
 
-      <!-- Sub-section: Branding -->
+      <!-- Sub-section: Branding (tetap tampil) -->
       <div class="project-group">
         <div class="group-label">MOTION GRAPHICS</div>
         <div class="project-grid">
@@ -710,7 +743,7 @@
             </div>
           </article>
 
-     <!-- [VIDEO 3] PROJECT CARD — Swarnaloka 2026 -->
+          <!-- [VIDEO 3] PROJECT CARD — WhatsApp Business | Brand Stories -->
           <article class="project-card" data-video-slot="2">
             <div class="project-media">
               <iframe src="https://www.youtube.com/embed/B14-YA9nWyc?si=ly2XAkq1LbC6m0k1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -735,74 +768,86 @@
         </div>
       </div>
 
-      <!-- Sub-section: Motion -->
-      <div class="project-group">
-        <div class="group-label">Motion &amp; 3D</div>
-        <div class="project-grid">
+      <!-- Proyek tambahan yang disembunyikan dulu -->
+      <div class="more-projects" id="moreProjects">
 
-          <article class="project-card">
-            <div class="project-media"><span>VIDEO / IMAGE</span></div>
-            <div class="project-body">
-              <h3>Loop Reel — Q1</h3>
-              <p>15-second logo animations and stings for social launch campaigns.</p>
-              <div class="project-meta"><span>Motion</span><span>Reel</span></div>
-            </div>
-          </article>
+        <!-- Sub-section: Motion -->
+        <div class="project-group">
+          <div class="group-label">Motion &amp; 3D</div>
+          <div class="project-grid">
 
-          <article class="project-card">
-            <div class="project-media"><span>VIDEO / IMAGE</span></div>
-            <div class="project-body">
-              <h3>Product Render Series</h3>
-              <p>3D product visuals for e-commerce, lit and rendered in Blender.</p>
-              <div class="project-meta"><span>3D</span><span>Render</span></div>
-            </div>
-          </article>
+            <article class="project-card">
+              <div class="project-media"><span>VIDEO / IMAGE</span></div>
+              <div class="project-body">
+                <h3>Loop Reel — Q1</h3>
+                <p>15-second logo animations and stings for social launch campaigns.</p>
+                <div class="project-meta"><span>Motion</span><span>Reel</span></div>
+              </div>
+            </article>
 
-          <article class="project-card">
-            <div class="project-media"><span>VIDEO / IMAGE</span></div>
-            <div class="project-body">
-              <h3>Kinetic Type Study</h3>
-              <p>Experimental kinetic typography piece exploring rhythm and contrast.</p>
-              <div class="project-meta"><span>Motion</span><span>Type</span></div>
-            </div>
-          </article>
+            <article class="project-card">
+              <div class="project-media"><span>VIDEO / IMAGE</span></div>
+              <div class="project-body">
+                <h3>Product Render Series</h3>
+                <p>3D product visuals for e-commerce, lit and rendered in Blender.</p>
+                <div class="project-meta"><span>3D</span><span>Render</span></div>
+              </div>
+            </article>
 
+            <article class="project-card">
+              <div class="project-media"><span>VIDEO / IMAGE</span></div>
+              <div class="project-body">
+                <h3>Kinetic Type Study</h3>
+                <p>Experimental kinetic typography piece exploring rhythm and contrast.</p>
+                <div class="project-meta"><span>Motion</span><span>Type</span></div>
+              </div>
+            </article>
+
+          </div>
         </div>
+
+        <!-- Sub-section: Social & Editorial -->
+        <div class="project-group">
+          <div class="group-label">Social &amp; Editorial</div>
+          <div class="project-grid">
+
+            <article class="project-card">
+              <div class="project-media"><span>VIDEO / IMAGE</span></div>
+              <div class="project-body">
+                <h3>Weekly Poster Series</h3>
+                <p>A running series of typographic posters for a music collective.</p>
+                <div class="project-meta"><span>Poster</span><span>Type</span></div>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-media"><span>VIDEO / IMAGE</span></div>
+              <div class="project-body">
+                <h3>Editorial Layout Set</h3>
+                <p>Magazine spreads exploring modular grids and bold color pairing.</p>
+                <div class="project-meta"><span>Editorial</span><span>Layout</span></div>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-media"><span>VIDEO / IMAGE</span></div>
+              <div class="project-body">
+                <h3>Content Templates</h3>
+                <p>Reusable social templates built for fast, on-brand publishing.</p>
+                <div class="project-meta"><span>Social</span><span>Templates</span></div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
       </div>
 
-      <!-- Sub-section: Social & Editorial -->
-      <div class="project-group">
-        <div class="group-label">Social &amp; Editorial</div>
-        <div class="project-grid">
-
-          <article class="project-card">
-            <div class="project-media"><span>VIDEO / IMAGE</span></div>
-            <div class="project-body">
-              <h3>Weekly Poster Series</h3>
-              <p>A running series of typographic posters for a music collective.</p>
-              <div class="project-meta"><span>Poster</span><span>Type</span></div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-media"><span>VIDEO / IMAGE</span></div>
-            <div class="project-body">
-              <h3>Editorial Layout Set</h3>
-              <p>Magazine spreads exploring modular grids and bold color pairing.</p>
-              <div class="project-meta"><span>Editorial</span><span>Layout</span></div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-media"><span>VIDEO / IMAGE</span></div>
-            <div class="project-body">
-              <h3>Content Templates</h3>
-              <p>Reusable social templates built for fast, on-brand publishing.</p>
-              <div class="project-meta"><span>Social</span><span>Templates</span></div>
-            </div>
-          </article>
-
-        </div>
+      <!-- Tombol See More -->
+      <div class="see-more-wrap">
+        <button type="button" class="see-more-btn" id="seeMoreBtn" aria-expanded="false">
+          See More Work ↓
+        </button>
       </div>
 
     </div>
@@ -1012,6 +1057,17 @@
       renderPoster(entry);
       videoCounter += 1;
     });
+
+    const seeMoreBtn = document.getElementById('seeMoreBtn');
+    const moreProjects = document.getElementById('moreProjects');
+
+    if (seeMoreBtn && moreProjects) {
+      seeMoreBtn.addEventListener('click', () => {
+        const isOpen = moreProjects.classList.toggle('open');
+        seeMoreBtn.setAttribute('aria-expanded', String(isOpen));
+        seeMoreBtn.textContent = isOpen ? 'Show Less ↑' : 'See More Work ↓';
+      });
+    }
   </script>
 </body>
 </html>
