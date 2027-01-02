@@ -16,12 +16,13 @@
 3. Your photo on the homepage  -> search "HERO PHOTO"
 4. Project cards + video/image -> search "PROJECT CARD" (copy/paste a whole
                                      <article class="project-card"> block to add more)
-5. About bio text               -> search "ABOUT BIO"
-6. Expertise tags               -> search "EXPERTISE TAG"
-7. Skills/software tags         -> search "SKILL TAG"
-8. Timeline / experience        -> search "TIMELINE ITEM"
-9. Contact links (email etc.)   -> search "CONTACT LINK"
-10. Colors                      -> search ":root" (top of the CSS) and change
+5. High-res thumbnails         -> add data-thumb="URL_GAMBAR_HIRES" on .project-media
+6. About bio text               -> search "ABOUT BIO"
+7. Expertise tags               -> search "EXPERTISE TAG"
+8. Skills/software tags         -> search "SKILL TAG"
+9. Timeline / experience        -> search "TIMELINE ITEM"
+10. Contact links (email etc.)   -> search "CONTACT LINK"
+11. Colors                      -> search ":root" (top of the CSS) and change
                                      the hex codes there — everything updates.
 
   INTERACTIVE HOVER EFFECTS:
@@ -53,7 +54,7 @@
     --font-mono:    'JetBrains Mono', monospace;
 
     --container: 1240px;
-    --gap: 24px;
+    --gap: 18px;
   }
 
   *{ margin:0; padding:0; box-sizing:border-box; }
@@ -112,6 +113,16 @@
     font-weight:700;
     font-size:clamp(32px, 4vw, 52px);
     letter-spacing:-0.01em;
+  }
+
+  /* ============================================================
+     VIEW MODE (HOME vs PORTFOLIO-ONLY ARCHIVE)
+  ============================================================ */
+  body.view-archive .home-only{
+    display:none;
+  }
+  body:not(.view-archive) .archive-only{
+    display:none;
   }
 
   /* ============================================================
@@ -277,13 +288,13 @@
   }
 
   /* ============================================================
-     PROJECTS
+     PROJECTS (COMPACT SHOWCASE + ARCHIVE)
   ============================================================ */
   .projects{
     padding:72px 0;
   }
 
-  .project-group{ margin-bottom:56px; }
+  .project-group{ margin-bottom:44px; }
   .project-group:last-child{ margin-bottom:0; }
 
   .group-label{
@@ -292,7 +303,7 @@
     text-transform:uppercase;
     letter-spacing:0.08em;
     color:var(--blue);
-    margin-bottom:20px;
+    margin-bottom:16px;
     display:flex;
     align-items:center;
     gap:14px;
@@ -303,16 +314,36 @@
     height:1px;
     background:var(--line);
   }
+  .group-link-btn{
+    font-family:var(--font-mono);
+    font-size:12px;
+    text-transform:none;
+    letter-spacing:0.03em;
+    padding:5px 12px;
+    border:1.5px solid var(--ink);
+    border-radius:100px;
+    background:var(--white);
+    color:var(--ink);
+    cursor:pointer;
+    white-space:nowrap;
+    transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .group-link-btn:hover{
+    background:var(--blue);
+    border-color:var(--blue);
+    color:var(--white);
+  }
 
+  /* Lebih compact dari sebelumnya: 3 kolom di desktop */
   .project-grid{
     display:grid;
-    grid-template-columns:repeat(2, 1fr);
+    grid-template-columns:repeat(3, 1fr);
     gap:var(--gap);
   }
 
   .project-card{
     border:2px solid var(--ink);
-    border-radius:16px;
+    border-radius:14px;
     overflow:hidden;
     isolation:isolate;
     display:flex;
@@ -320,8 +351,8 @@
     transition:transform .2s ease, box-shadow .2s ease;
   }
   .project-card:hover{
-    transform:translateY(-6px);
-    box-shadow:8px 8px 0 var(--ink);
+    transform:translateY(-4px);
+    box-shadow:6px 6px 0 var(--ink);
   }
   .project-media{
     aspect-ratio:16/9;
@@ -346,7 +377,7 @@
 
   .project-media span{
     font-family:var(--font-mono);
-    font-size:13px;
+    font-size:12px;
     color:rgba(255,255,255,0.85);
     letter-spacing:0.05em;
   }
@@ -378,7 +409,7 @@
     transform:scale(1.05);
   }
 
-  /* Poster facade untuk video YouTube (otomatis dipasang oleh JS untuk semua iframe YouTube) */
+  /* Poster facade untuk video YouTube / hi-res thumbnail */
   .yt-poster-btn{
     position:absolute;
     inset:0;
@@ -403,12 +434,12 @@
   }
   .yt-play-pill{
     position:absolute;
-    padding:10px 18px;
+    padding:8px 14px;
     border-radius:999px;
     background:rgba(10,10,10,0.85);
     color:#FFFFFF;
     font-family:var(--font-mono);
-    font-size:12px;
+    font-size:11px;
     letter-spacing:0.06em;
     border:1.5px solid #FFFFFF;
     transition:background .2s ease, transform .2s ease;
@@ -419,35 +450,155 @@
   }
 
   .project-body{
-    padding:24px;
+    padding:16px 18px;
     flex:1;
     display:flex;
     flex-direction:column;
-    gap:10px;
+    gap:6px;
   }
   .project-body h3{
     font-family:var(--font-display);
-    font-size:20px;
+    font-size:17px;
     font-weight:700;
   }
   .project-body p{
-    font-size:14px;
+    font-size:13px;
     color:var(--grey);
   }
   .project-meta{
     margin-top:auto;
-    padding-top:14px;
+    padding-top:10px;
     font-family:var(--font-mono);
-    font-size:12px;
+    font-size:11px;
     color:var(--ink);
     display:flex;
-    gap:10px;
+    gap:8px;
     flex-wrap:wrap;
   }
   .project-meta span{
-    padding:3px 10px;
+    padding:2px 9px;
     border:1px solid var(--line);
     border-radius:100px;
+  }
+
+  .project-info {
+    padding: 16px 18px;
+  }
+  .project-info h3 {
+    margin-top: 0;
+    margin-bottom: 6px;
+    font-family:var(--font-display);
+    font-size:17px;
+    font-weight:700;
+  }
+  .project-info p {
+    margin: 0;
+    font-size:13px;
+    color:var(--grey);
+  }
+
+  /* Archive bar + filter + accessible Back button */
+  .archive-section{
+    padding:116px 0 96px;
+  }
+  .archive-sticky-bar{
+    position:sticky;
+    top:76px;
+    z-index:50;
+    background:rgba(255,255,255,0.94);
+    backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--ink);
+    padding:14px 0;
+    margin-bottom:36px;
+  }
+  .archive-sticky-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .back-btn{
+    font-family:var(--font-mono);
+    font-size:13px;
+    padding:9px 18px;
+    border:2px solid var(--ink);
+    border-radius:100px;
+    background:var(--ink);
+    color:var(--white);
+    cursor:pointer;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .back-btn:hover{
+    background:var(--blue);
+    border-color:var(--blue);
+  }
+  .filter-pills{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .filter-pill{
+    font-family:var(--font-mono);
+    font-size:12px;
+    padding:7px 14px;
+    border:1.5px solid var(--ink);
+    border-radius:100px;
+    background:var(--white);
+    color:var(--ink);
+    cursor:pointer;
+    transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .filter-pill.active,
+  .filter-pill:hover{
+    background:var(--orange);
+    border-color:var(--orange);
+    color:var(--white);
+  }
+
+  .floating-back-btn{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:90;
+    font-family:var(--font-mono);
+    font-size:12px;
+    padding:12px 18px;
+    border:2px solid var(--white);
+    border-radius:100px;
+    background:var(--ink);
+    color:var(--white);
+    box-shadow:4px 4px 0 var(--blue);
+    cursor:pointer;
+  }
+  .floating-back-btn:hover{
+    background:var(--blue);
+  }
+
+  .archive-cta-wrap{
+    display:flex;
+    justify-content:center;
+    margin-top:40px;
+  }
+  .archive-open-btn{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    padding:12px 26px;
+    border:2px solid var(--ink);
+    border-radius:100px;
+    background:var(--white);
+    color:var(--ink);
+    cursor:pointer;
+    transition:background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .archive-open-btn:hover{
+    background:var(--blue);
+    border-color:var(--blue);
+    color:var(--white);
+    transform:translateY(-2px);
+    box-shadow:4px 4px 0 var(--ink);
   }
 
   /* ============================================================
@@ -582,17 +733,6 @@
     color:var(--grey);
   }
 
-  .project-info {
-    padding: 24px;
-  }
-  .project-info h3 {
-    margin-top: 0;
-    margin-bottom: 8px;
-  }
-  .project-info p {
-    margin: 0;
-  }
-
   /* ============================================================
      RESPONSIVE
   ============================================================ */
@@ -634,284 +774,317 @@
   <!-- ============ NAVIGATION ============ -->
   <nav class="navbar">
     <div class="container">
-      <a href="#home" class="logo">filbert<span class="dot">.</span></a>
+      <a href="#home" class="logo" data-nav-home>filbert<span class="dot">.</span></a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#home" data-nav-home>Home</a></li>
+        <li><a href="#projects" data-nav-home>Projects</a></li>
+        <li><a href="#archive" data-open-archive="all">Archive</a></li>
+        <li><a href="#about" data-nav-home>About</a></li>
+        <li><a href="#contact" data-nav-home>Contact</a></li>
       </ul>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
     </div>
   </nav>
 
-  <!-- ============ HERO / HOME ============ -->
-  <section class="hero" id="home">
-    <div class="container">
+  <!-- ============ HOME CONTENT ============ -->
+  <div class="home-only">
 
-      <div class="hero-top">
-        <h1>
-          <span class="accent-orange"> MOTION &amp;</span><br>
-          <span class="accent-blue">GRAPHIC<br>DESIGNER.</span>
-        </h1>
+    <!-- ============ HERO / HOME ============ -->
+    <section class="hero" id="home">
+      <div class="container">
 
-        <div class="hero-photo">
-          <img src="https://raw.githubusercontent.com/filbertkho/Portfolio/main/Filbert.jpeg" alt="HI THERE!">
-          <span class="hero-photo-tag">It's me</span>
+        <div class="hero-top">
+          <h1>
+            <span class="accent-orange"> MOTION &amp;</span><br>
+            <span class="accent-blue">GRAPHIC<br>DESIGNER.</span>
+          </h1>
+
+          <div class="hero-photo">
+            <img src="https://raw.githubusercontent.com/filbertkho/Portfolio/main/Filbert.jpeg" alt="HI THERE!">
+            <span class="hero-photo-tag">It's me</span>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div></div>
+          <p class="hero-tag">Based in Gading Serpong <br>available worldwide <br> since 2024 </p>
+        </div>
+
+        <div class="hero-sub">
+          <p>Hi, I'm <strong>filbert</strong> a Motion Graphic designer who likes to make moving visuals that stay clean, sharp, and easy to remember.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS (COMPACT SHOWCASE) ============ -->
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2><span class="accent-orange">selected work</span><span class="accent-blue">.</span></h2>
+          <span class="eyebrow">2024 — Present</span>
+        </div>
+
+        <!-- Category 1: Motion Graphics -->
+        <div class="project-group">
+          <div class="group-label">
+            <span>MOTION GRAPHICS</span>
+            <button type="button" class="group-link-btn" data-open-archive="motion">Open Motion Page →</button>
+          </div>
+          <div class="project-grid">
+
+            <!-- [VIDEO 1] PROJECT CARD — Kartini Woman of Changes -->
+            <article class="project-card" data-video-slot="1" data-category="motion">
+              <div class="project-media" data-thumb="">
+                <iframe src="https://www.youtube.com/embed/yIZM49OPORc?si=CdKTx04N8OvKtyeK" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <div class="project-info">
+                <h3>Kartini Woman of Changes</h3>
+                <p>Educational Campaign Motion Graphic Video for Woman in Indonesia, this Project is my Final Year Project in The One Academy</p>
+              </div>
+            </article>
+
+            <!-- [VIDEO 2] PROJECT CARD — Swarnaloka 2026 -->
+            <article class="project-card" data-video-slot="2" data-category="motion">
+              <div class="project-media" data-thumb="">
+                <iframe src="https://www.youtube.com/embed/TkEJHQDVVrQ?si=k_KGDwDm5Gy-fdeK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <div class="project-info">
+                <h3>Swarnaloka 2026</h3>
+                <p>A collaborative 2D&amp;3D projection mapping showcase in Malang, produced while working at Apeplus Studio.</p>
+              </div>
+            </article>
+
+            <!-- [VIDEO 3] PROJECT CARD — WhatsApp Business | Brand Stories -->
+            <article class="project-card" data-video-slot="3" data-category="motion">
+              <div class="project-media" data-thumb="">
+                <iframe src="https://www.youtube.com/embed/B14-YA9nWyc?si=ly2XAkq1LbC6m0k1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <div class="project-info">
+                <h3>WhatsApp Business | Brand Stories</h3>
+                <p>2D motion graphic project for WhatsApp business brand stories, translating problems into clear visual narratives.</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Category 2: Motion & 3D -->
+        <div class="project-group">
+          <div class="group-label">
+            <span>MOTION &amp; 3D</span>
+            <button type="button" class="group-link-btn" data-open-archive="3d">Open 3D Page →</button>
+          </div>
+          <div class="project-grid">
+
+            <article class="project-card" data-category="3d">
+              <div class="project-media" data-thumb=""><span>VIDEO / IMAGE</span></div>
+              <div class="project-body">
+                <h3>Loop Reel — Q1</h3>
+                <p>15-second logo animations and stings for social launch campaigns.</p>
+                <div class="project-meta"><span>Motion</span><span>Reel</span></div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="3d">
+              <div class="project-media" data-thumb=""><span>VIDEO / IMAGE</span></div>
+              <div class="project-body">
+                <h3>Product Render Series</h3>
+                <p>3D product visuals for e-commerce, lit and rendered in Blender.</p>
+                <div class="project-meta"><span>3D</span><span>Render</span></div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="3d">
+              <div class="project-media" data-thumb=""><span>VIDEO / IMAGE</span></div>
+              <div class="project-body">
+                <h3>Kinetic Type Study</h3>
+                <p>Experimental kinetic typography piece exploring rhythm and contrast.</p>
+                <div class="project-meta"><span>Motion</span><span>Type</span></div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Category 3: Content Editing & Editorial -->
+        <div class="project-group">
+          <div class="group-label">
+            <span>CONTENT EDITING &amp; EDITORIAL</span>
+            <button type="button" class="group-link-btn" data-open-archive="editing">Open Editing Page →</button>
+          </div>
+          <div class="project-grid">
+
+            <article class="project-card" data-category="editing">
+              <div class="project-media" data-thumb=""><span>VIDEO / IMAGE</span></div>
+              <div class="project-body">
+                <h3>Weekly Poster Series</h3>
+                <p>A running series of typographic posters for a music collective.</p>
+                <div class="project-meta"><span>Poster</span><span>Type</span></div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="editing">
+              <div class="project-media" data-thumb=""><span>VIDEO / IMAGE</span></div>
+              <div class="project-body">
+                <h3>Editorial Layout Set</h3>
+                <p>Magazine spreads exploring modular grids and bold color pairing.</p>
+                <div class="project-meta"><span>Editorial</span><span>Layout</span></div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="editing">
+              <div class="project-media" data-thumb=""><span>VIDEO / IMAGE</span></div>
+              <div class="project-body">
+                <h3>Content Templates</h3>
+                <p>Reusable social templates built for fast, on-brand publishing.</p>
+                <div class="project-meta"><span>Social</span><span>Templates</span></div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="archive-cta-wrap">
+          <button type="button" class="archive-open-btn" data-open-archive="all">
+            See More — Portfolio Archive →
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2><span class="accent-orange">about</span><span class="accent-blue">.</span></h2>
+          <span class="eyebrow">Who I Am</span>
+        </div>
+
+        <div class="about-grid">
+
+          <div class="about-bio">
+            <p>Motion Graphic designer based in <span class="accent-blue">Gading Serpong</span>, working across VFX, Motion, and 3D.</p>
+            <p>I'm an open-minded learner who is always looking for ways to improve my visual designs. My empathy helps me to communicate effectively with teams and partners, which I believe is key to successful design. I'm careful not to rush to judgement and to observe before making decisions to ensure the best possible outcome.</p>
+            <p>I also approach constructive criticism with a positive attitude staying steady through revisions and actively looking for additional input to sharpen the work.</p>
+          </div>
+
+          <div class="about-side">
+
+            <div class="skills-block">
+              <h4>Expertise</h4>
+              <div class="skills-tags">
+                <span class="tag filled">2D &amp; 2.5D Motion Graphics</span>
+                <span class="tag">VFX</span>
+                <span class="tag">Compositing</span>
+                <span class="tag">Rotoscoping &amp; Clean Up</span>
+                <span class="tag">Video Editing</span>
+                <span class="tag">2D Asset Creation</span>
+                <span class="tag">Photography</span>
+                <span class="tag">3D &amp; Motion Graphic</span>
+              </div>
+            </div>
+
+            <div class="skills-block">
+              <h4>Skills &amp; Software</h4>
+              <div class="skills-tags">
+                <span class="tag">After Effects</span>
+                <span class="tag">Premiere Pro</span>
+                <span class="tag">Illustrator</span>
+                <span class="tag">Photoshop</span>
+                <span class="tag">Capcut</span>
+                <span class="tag">Blender</span>
+                <span class="tag">Creativity</span>
+                <span class="tag">Teamwork</span>
+                <span class="tag">Time Management</span>
+                <span class="tag">Communication</span>
+              </div>
+            </div>
+
+            <div class="timeline-block">
+              <h4>Experience</h4>
+              <div class="timeline">
+
+                <div class="timeline-item">
+                  <span class="years">September 2026 — Present</span>
+                  <h5>Motion Design Lead in Apeplus Studio</h5>
+                  <p>Leading motion graphics direction and QC, giving feedback to teammates to ensure consistent quality across projects. </p>
+                </div>
+
+                <div class="timeline-item">
+                  <span class="years">June 2024 — Present</span>
+                  <h5>Motion Designer in Apeplus Studio</h5>
+                  <p>Full-time Motion Designer focusing primarily on 2D motion graphics, VFX and Compositing with occasional hands-on work in lightweight 3D motion. </p>
+                </div>
+
+                <div class="timeline-item">
+                  <span class="years">March 2024 — May 2024</span>
+                  <h5>Freelance as Motion Graphic Designer</h5>
+                  <p>Worked on freelance motion graphics projects, building practical industry experience as a fresh graduate..</p>
+                </div>
+
+                <div class="timeline-item">
+                  <span class="years">August 2023 — October 2023</span>
+                  <h5>Internship at The One Academy as Video Editor</h5>
+                  <p>Responsible for assisting the Senior Videographer on video shoots, adjusting lighting, and editing event and highlight videos for The One Academy.</p>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="hero-grid">
-        <div></div>
-        <p class="hero-tag">Based in Gading Serpong <br>available worldwide <br> since 2024 </p>
+    <!-- ============ CONTACT / FOOTER ============ -->
+    <footer class="contact" id="contact">
+      <div class="container">
+        <h2>Let's build <br><span class="accent-blue">something </span><span class="accent-orange">bold.</span></h2>
+
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:filbert21r@gmail.com">Email <span class="arrow">↗</span></a>
+          <a class="contact-link" href="https://behance.net/filbertroderic" target="_blank" rel="noopener">Behance <span class="arrow">↗</span></a>
+          <a class="contact-link" href="https://linkedin.com/in/filbertkho" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
+          <a class="contact-link" href="https://instagram.com/kr_fil" target="_blank" rel="noopener">Instagram <span class="arrow">↗</span></a>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 filbert. All rights reserved.</span>
+          <span>Graphic &amp; Motion Designer</span>
+        </div>
       </div>
+    </footer>
 
-      <div class="hero-sub">
-        <p>Hi, I'm <strong>filbert</strong> a Motion Graphic designer who likes to make moving visuals that stay clean, sharp, and easy to remember.</p>
+  </div>
+
+  <!-- ============ PORTFOLIO-ONLY ARCHIVE VIEW ============ -->
+  <section class="archive-only archive-section" id="archive">
+    <div class="archive-sticky-bar">
+      <div class="container archive-sticky-inner">
+        <button type="button" class="back-btn" id="backTopBtn">← Back to Portfolio</button>
+        <div class="filter-pills" role="tablist" aria-label="Filter portfolio by category">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="motion">Motion Graphics</button>
+          <button type="button" class="filter-pill" data-filter="3d">Motion &amp; 3D</button>
+          <button type="button" class="filter-pill" data-filter="editing">Content Editing</button>
+        </div>
       </div>
-
     </div>
-  </section>
 
-  <!-- ============ PROJECTS ============ -->
-  <section class="projects" id="projects">
     <div class="container">
       <div class="section-head">
-       <h2><span class="accent-orange">selected work</span><span class="accent-blue">.</span></h2>
-        <span class="eyebrow">2024 — Present</span>
+        <h2><span class="accent-orange">portfolio</span><span class="accent-blue"> archive.</span></h2>
+        <span class="eyebrow" id="archiveCountLabel">All Works</span>
       </div>
-
-      <!-- Sub-section: Branding -->
-      <div class="project-group">
-        <div class="group-label">MOTION GRAPHICS</div>
-        <div class="project-grid">
-
-          <!-- [VIDEO 1] PROJECT CARD — Kartini Woman of Changes -->
-          <article class="project-card" data-video-slot="1">
-            <div class="project-media">
-              <iframe src="https://www.youtube.com/embed/yIZM49OPORc?si=CdKTx04N8OvKtyeK" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
-
-            <div class="project-info">
-              <h3>Kartini Woman of Changes</h3>
-              <p>Educational Campaign Motion Graphic Video for Woman in Indonesia, this Project is my Final Year Project in The One Academy</p>
-            </div>
-          </article>
-
-          <!-- [VIDEO 2] PROJECT CARD — Swarnaloka 2026 -->
-          <article class="project-card" data-video-slot="2">
-            <div class="project-media">
-              <iframe src="https://www.youtube.com/embed/TkEJHQDVVrQ?si=k_KGDwDm5Gy-fdeK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
-
-            <div class="project-info">
-              <h3>Swarnaloka 2026</h3>
-              <p>A collaborative 2D&amp;3D projection mapping showcase in Malang, produced while working at Apeplus Studio.</p>
-            </div>
-          </article>
-
-     <!-- [VIDEO 3] PROJECT CARD — Swarnaloka 2026 -->
-          <article class="project-card" data-video-slot="2">
-            <div class="project-media">
-              <iframe src="https://www.youtube.com/embed/B14-YA9nWyc?si=ly2XAkq1LbC6m0k1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
-
-            <div class="project-info">
-              <h3> WhatsApp Business | Brand Stories </h3>
-              <p> 2D motion graphic project for WhatsApp business brand stories.translating the problems into clear visual narratives, developing storyboards, asset creation, and motion graphic alongside WhatsApp visuals. </p>
-            </div>
-          </article>
-
-          <!-- PROJECT CARD -->
-          <article class="project-card">
-            <div class="project-media"><span>VIDEO / IMAGE</span></div>
-            <div class="project-body">
-              <h3>Kanan Packaging Line</h3>
-              <p>Retail packaging suite exploring bold color-blocking on kraft stock.</p>
-              <div class="project-meta"><span>Packaging</span><span>Print</span></div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-
-      <!-- Sub-section: Motion -->
-      <div class="project-group">
-        <div class="group-label">Motion &amp; 3D</div>
-        <div class="project-grid">
-
-          <article class="project-card">
-            <div class="project-media"><span>VIDEO / IMAGE</span></div>
-            <div class="project-body">
-              <h3>Loop Reel — Q1</h3>
-              <p>15-second logo animations and stings for social launch campaigns.</p>
-              <div class="project-meta"><span>Motion</span><span>Reel</span></div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-media"><span>VIDEO / IMAGE</span></div>
-            <div class="project-body">
-              <h3>Product Render Series</h3>
-              <p>3D product visuals for e-commerce, lit and rendered in Blender.</p>
-              <div class="project-meta"><span>3D</span><span>Render</span></div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-media"><span>VIDEO / IMAGE</span></div>
-            <div class="project-body">
-              <h3>Kinetic Type Study</h3>
-              <p>Experimental kinetic typography piece exploring rhythm and contrast.</p>
-              <div class="project-meta"><span>Motion</span><span>Type</span></div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-
-      <!-- Sub-section: Social & Editorial -->
-      <div class="project-group">
-        <div class="group-label">Social &amp; Editorial</div>
-        <div class="project-grid">
-
-          <article class="project-card">
-            <div class="project-media"><span>VIDEO / IMAGE</span></div>
-            <div class="project-body">
-              <h3>Weekly Poster Series</h3>
-              <p>A running series of typographic posters for a music collective.</p>
-              <div class="project-meta"><span>Poster</span><span>Type</span></div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-media"><span>VIDEO / IMAGE</span></div>
-            <div class="project-body">
-              <h3>Editorial Layout Set</h3>
-              <p>Magazine spreads exploring modular grids and bold color pairing.</p>
-              <div class="project-meta"><span>Editorial</span><span>Layout</span></div>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-media"><span>VIDEO / IMAGE</span></div>
-            <div class="project-body">
-              <h3>Content Templates</h3>
-              <p>Reusable social templates built for fast, on-brand publishing.</p>
-              <div class="project-meta"><span>Social</span><span>Templates</span></div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-
+      <div class="project-grid" id="archiveGrid"></div>
     </div>
+
+    <button type="button" class="floating-back-btn" id="floatingBackBtn">← Back</button>
   </section>
 
-  <!-- ============ ABOUT ============ -->
-  <section class="about" id="about">
-    <div class="container">
-      <div class="section-head">
-        <h2><span class="accent-orange">about</span><span class="accent-blue">.</span></h2>
-        <span class="eyebrow">Who I Am</span>
-      </div>
-
-      <div class="about-grid">
-
-        <div class="about-bio">
-          <p>Motion Graphic designer based in <span class="accent-blue">Gading Serpong</span>, working across VFX, Motion, and 3D.</p>
-          <p>I'm an open-minded learner who is always looking for ways to improve my visual designs. My empathy helps me to communicate effectively with teams and partners, which I believe is key to successful design. I'm careful not to rush to judgement and to observe before making decisions to ensure the best possible outcome.</p>
-          <p>I also approach constructive criticism with a positive attitude staying steady through revisions and actively looking for additional input to sharpen the work.</p>
-        </div>
-
-        <div class="about-side">
-
-          <div class="skills-block">
-            <h4>Expertise</h4>
-            <div class="skills-tags">
-              <span class="tag filled">2D &amp; 2.5D Motion Graphics</span>
-              <span class="tag">VFX</span>
-              <span class="tag">Compositing</span>
-              <span class="tag">Rotoscoping &amp; Clean Up</span>
-              <span class="tag">Video Editing</span>
-              <span class="tag">2D Asset Creation</span>
-              <span class="tag">Photography</span>
-              <span class="tag">3D &amp; Motion Graphic</span>
-            </div>
-          </div>
-
-          <div class="skills-block">
-            <h4>Skills &amp; Software</h4>
-            <div class="skills-tags">
-              <span class="tag">After Effects</span>
-              <span class="tag">Premiere Pro</span>
-              <span class="tag">Illustrator</span>
-              <span class="tag">Photoshop</span>
-              <span class="tag">Capcut</span>
-              <span class="tag">Blender</span>
-              <span class="tag">Creativity</span>
-              <span class="tag">Teamwork</span>
-              <span class="tag">Time Management</span>
-              <span class="tag">Communication</span>
-            </div>
-          </div>
-
-          <div class="timeline-block">
-            <h4>Experience</h4>
-            <div class="timeline">
-
-              <div class="timeline-item">
-                <span class="years">September 2026 — Present</span>
-                <h5>Motion Design Lead in Apeplus Studio</h5>
-                <p>Leading motion graphics direction and QC, giving feedback to teammates to ensure consistent quality across projects. </p>
-              </div>
-
-              <div class="timeline-item">
-                <span class="years">June 2024 — Present</span>
-                <h5>Motion Designer in Apeplus Studio</h5>
-                <p>Full-time Motion Designer focusing primarily on 2D motion graphics, VFX and Compositing with occasional hands-on work in lightweight 3D motion. </p>
-              </div>
-
-              <div class="timeline-item">
-                <span class="years">March 2024 — May 2024</span>
-                <h5>Freelance as Motion Graphic Designer</h5>
-                <p>Worked on freelance motion graphics projects, building practical industry experience as a fresh graduate..</p>
-              </div>
-
-              <div class="timeline-item">
-                <span class="years">August 2023 — October 2023</span>
-                <h5>Internship at The One Academy as Video Editor</h5>
-                <p>Responsible for assisting the Senior Videographer on video shoots, adjusting lighting, and editing event and highlight videos for The One Academy.</p>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT / FOOTER ============ -->
-  <footer class="contact" id="contact">
-    <div class="container">
-      <h2>Let's build <br><span class="accent-blue">something </span><span class="accent-orange">bold.</span></h2>
-
-      <div class="contact-links">
-        <a class="contact-link" href="mailto:filbert21r@gmail.com">Email <span class="arrow">↗</span></a>
-        <a class="contact-link" href="https://behance.net/filbertroderic" target="_blank" rel="noopener">Behance <span class="arrow">↗</span></a>
-        <a class="contact-link" href="https://linkedin.com/in/filbertkho" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
-        <a class="contact-link" href="https://instagram.com/kr_fil" target="_blank" rel="noopener">Instagram <span class="arrow">↗</span></a>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 filbert. All rights reserved.</span>
-        <span>Graphic &amp; Motion Designer</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ============ SCRIPT: mobile nav toggle & scalable single YouTube player ============ -->
+  <!-- ============ SCRIPT: mobile nav toggle, view router, hi-res thumbs & single YouTube player ============ -->
   <script>
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
@@ -923,11 +1096,6 @@
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
-
-    const mediaBoxes = Array.from(document.querySelectorAll('.project-media'));
-    const videoEntries = [];
-    let activeEntry = null;
-    let switchLock = false;
 
     function extractYouTubeId(src) {
       if (!src) return null;
@@ -945,72 +1113,148 @@
       return url.toString();
     }
 
-    function renderPoster(entry) {
-      entry.box.innerHTML = `
-        <button type="button" class="yt-poster-btn" data-video-index="${entry.index}" aria-label="Play Video ${entry.index}: ${entry.title}">
-          <img src="https://i.ytimg.com/vi/${entry.videoId}/hqdefault.jpg" alt="${entry.title}">
-          <span class="yt-play-pill">▶ PLAY · V${entry.index}</span>
-        </button>
-      `;
+    function initMediaBoxes(root = document) {
+      const mediaBoxes = Array.from(root.querySelectorAll('.project-media'));
+      const entries = [];
+      let activeEntry = null;
+      let switchLock = false;
 
-      const btn = entry.box.querySelector('.yt-poster-btn');
-      btn.addEventListener('click', () => activateVideo(entry));
+      function renderPoster(entry) {
+        entry.box.innerHTML = `
+          <button type="button" class="yt-poster-btn" data-video-index="${entry.index}" aria-label="Play Video ${entry.index}: ${entry.title}">
+            <img src="${entry.thumbUrl}" alt="${entry.title}">
+            <span class="yt-play-pill">▶ PLAY · V${entry.index}</span>
+          </button>
+        `;
+        const btn = entry.box.querySelector('.yt-poster-btn');
+        btn.addEventListener('click', () => activateVideo(entry));
+      }
+
+      function activateVideo(targetEntry) {
+        if (switchLock) return;
+        if (activeEntry === targetEntry && targetEntry.isPlaying) return;
+        switchLock = true;
+
+        entries.forEach((entry) => {
+          if (entry !== targetEntry && entry.isPlaying) {
+            entry.isPlaying = false;
+            renderPoster(entry);
+          }
+        });
+
+        requestAnimationFrame(() => {
+          activeEntry = targetEntry;
+          targetEntry.isPlaying = true;
+          targetEntry.box.innerHTML = `
+            <iframe
+              src="${buildEmbedUrl(targetEntry.videoId, targetEntry.originalUrl)}"
+              title="Video ${targetEntry.index} - ${targetEntry.title}"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          `;
+          setTimeout(() => { switchLock = false; }, 180);
+        });
+      }
+
+      let videoCounter = 1;
+      mediaBoxes.forEach((box) => {
+        if (box.dataset.initialized === 'true') return;
+        const iframe = box.querySelector('iframe[src*="youtube.com/embed"]');
+        if (!iframe) return;
+
+        const rawSrc = iframe.getAttribute('src');
+        const videoId = extractYouTubeId(rawSrc);
+        if (!videoId) return;
+
+        const card = box.closest('.project-card');
+        const title = card?.querySelector('h3')?.textContent?.trim() || `Video ${videoCounter}`;
+        const slotNumber = Number(card?.dataset.videoSlot) || videoCounter;
+        const customThumb = (box.dataset.thumb || '').trim();
+        const thumbUrl = customThumb || `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+
+        const entry = {
+          index: slotNumber,
+          box,
+          videoId,
+          originalUrl: new URL(rawSrc),
+          thumbUrl,
+          title,
+          isPlaying: false
+        };
+
+        box.dataset.initialized = 'true';
+        entries.push(entry);
+        renderPoster(entry);
+        videoCounter += 1;
+      });
     }
 
-    function activateVideo(targetEntry) {
-      if (switchLock) return;
-      if (activeEntry === targetEntry && targetEntry.isPlaying) return;
+    initMediaBoxes(document.querySelector('.home-only'));
 
-      switchLock = true;
+    const archiveGrid = document.getElementById('archiveGrid');
+    const archiveCountLabel = document.getElementById('archiveCountLabel');
+    const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
+    const homeCards = Array.from(document.querySelectorAll('.home-only .project-card'));
 
-      videoEntries.forEach((entry) => {
-        if (entry !== targetEntry && entry.isPlaying) {
-          entry.isPlaying = false;
-          renderPoster(entry);
+    function renderArchive(filter = 'all') {
+      archiveGrid.innerHTML = '';
+      const filtered = homeCards.filter(card => filter === 'all' || card.dataset.category === filter);
+
+      filtered.forEach(card => {
+        const clone = card.cloneNode(true);
+        const media = clone.querySelector('.project-media');
+        if (media) delete media.dataset.initialized;
+        archiveGrid.appendChild(clone);
+      });
+
+      const labelMap = {
+        all: `All Works (${filtered.length})`,
+        motion: `Motion Graphics (${filtered.length})`,
+        '3d': `Motion & 3D (${filtered.length})`,
+        editing: `Content Editing (${filtered.length})`
+      };
+      archiveCountLabel.textContent = labelMap[filter] || `Works (${filtered.length})`;
+
+      filterPills.forEach(pill => pill.classList.toggle('active', pill.dataset.filter === filter));
+      initMediaBoxes(archiveGrid);
+    }
+
+    function openArchive(filter = 'all') {
+      document.body.classList.add('view-archive');
+      renderArchive(filter);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToHome(targetSelector = '#projects') {
+      document.body.classList.remove('view-archive');
+      const target = document.querySelector(targetSelector) || document.querySelector('#home');
+      target?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-open-archive]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openArchive(btn.dataset.openArchive || 'all');
+      });
+    });
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => renderArchive(pill.dataset.filter));
+    });
+
+    document.getElementById('backTopBtn')?.addEventListener('click', () => backToHome('#projects'));
+    document.getElementById('floatingBackBtn')?.addEventListener('click', () => backToHome('#projects'));
+
+    document.querySelectorAll('[data-nav-home]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (document.body.classList.contains('view-archive')) {
+          e.preventDefault();
+          const href = link.getAttribute('href') || '#home';
+          backToHome(href);
         }
       });
-
-      requestAnimationFrame(() => {
-        activeEntry = targetEntry;
-        targetEntry.isPlaying = true;
-        targetEntry.box.innerHTML = `
-          <iframe
-            src="${buildEmbedUrl(targetEntry.videoId, targetEntry.originalUrl)}"
-            title="Video ${targetEntry.index} - ${targetEntry.title}"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        `;
-        setTimeout(() => { switchLock = false; }, 180);
-      });
-    }
-
-    let videoCounter = 1;
-    mediaBoxes.forEach((box) => {
-      const iframe = box.querySelector('iframe[src*="youtube.com/embed"]');
-      if (!iframe) return;
-
-      const rawSrc = iframe.getAttribute('src');
-      const videoId = extractYouTubeId(rawSrc);
-      if (!videoId) return;
-
-      const card = box.closest('.project-card');
-      const title = card?.querySelector('h3')?.textContent?.trim() || `Video ${videoCounter}`;
-      const slotNumber = Number(card?.dataset.videoSlot) || videoCounter;
-
-      const entry = {
-        index: slotNumber,
-        box,
-        videoId,
-        originalUrl: new URL(rawSrc),
-        title,
-        isPlaying: false
-      };
-
-      videoEntries.push(entry);
-      renderPoster(entry);
-      videoCounter += 1;
     });
   </script>
 </body>
